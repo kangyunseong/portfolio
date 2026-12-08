@@ -1,0 +1,272 @@
+diff --git a/backend/app/domains/content/activity.py b/backend/app/domains/content/activity.py
+new file mode 100644
+index 0000000..a296021
+--- /dev/null
++++ b/backend/app/domains/content/activity.py
+@@ -0,0 +1,106 @@
++"""Server-backed floorplan interpretation and furniture evaluation."""
++from copy import deepcopy
++from datetime import datetime, timezone
++from uuid import UUID, uuid4
++import hashlib
++import cv2
++import numpy as np
++from fastapi import APIRouter
++from pydantic import Field
++from sqlalchemy import select
++from sqlalchemy.orm import Session
++from app.core.database import get_engine
++from app.core.errors import ServiceError
++from app.core.schemas import ApiModel
++from app.domains.auth.dependencies import CurrentUser, OptionalUser
++from app.domains.housing.models import Housing
++from app.activity import live_analysis as live
++from app.activity.calculator import Evaluate, EvaluationResponse, evaluate
++from .dependencies import ContentDependency
++from .router import HousingId
++from .models import HousingContent
++from .activity_models import HousingActivityAnalysis as Analysis
++from .files import file_path
++from app.core.openapi import error_responses
++router=APIRouter(tags=['content'],responses=error_responses(401,403,404,409,413,415,422,503))
++class StartRequest(ApiModel):
++    request_id: UUID = Field(description='분석 시작 UUID. 동일 요청은 AI를 다시 호출하지 않음')
++def source(service,housing_id):
++    content=service.repository.document(HousingContent,housing_id)
++    fid=content.data.get('floorplan_file_id') if content else None
++    file=service.repository.attachment(housing_id,UUID(fid)) if fid else None
++    if not file:raise ServiceError(409,'floorplan_missing','매물에 평면도를 먼저 저장해주세요.')
++    return file
++def latest(service,housing_id):
++    return service.repository.session.scalar(select(Analysis).where(Analysis.housing_id==housing_id).order_by(Analysis.created_at.desc(),Analysis.id.desc()))
++def current(service,housing_id):
++    file=source(service,housing_id);row=latest(service,housing_id)
++    if not row or row.source_file_id!=file.id or row.source_sha256!=file.sha256:
++        raise ServiceError(409,'analysis_missing','현재 평면도의 분석이 필요해요. 등록자가 분석을 완료하면 이용할 수 있어요.')
++    return row
++def public_job(row,housing):
++    result=live.AnalysisView.model_validate(live._view(row.data)).model_dump()
++    result['plan_id']=str(housing.id)
++    if result.get('plan'):
++        result['plan']={**result['plan'],'id':str(housing.id),'analysis_id':row.id.hex,'label':housing.title,'image_url':f'/backend/api/housing/{housing.id}/attachments/{row.source_file_id}'}
++    if result['status']=='running' and (datetime.now(timezone.utc)-row.created_at).total_seconds()>600:
++        result.update(status='failed',error_code='interrupted',message='분석이 중단됐어요. 등록 화면에서 다시 시작해주세요.')
++    return result
++def persist_result(housing_id,analysis_id,job):
++    data=live._view(job)
++    if job.get('case'):data['case']=job['case']
++    with Session(get_engine()) as db:
++        # Wait until the start transaction releases its parent-row lock.
++        db.scalar(select(Housing).where(Housing.id==housing_id).with_for_update())
++        row=db.get(Analysis,analysis_id)
++        if row:row.data=data;db.commit()
++@router.get('/housing/{housing_id}/floorplan-analysis',response_description='처리된 매물 자료와 상태',response_model=live.AnalysisView,summary='매물 AI 도면 분석 조회',description='공개 매물 또는 인증한 소유자의 현재 평면도 분석을 PostgreSQL에서 조회합니다. 모델·공간·원본 해시를 보존하며 AI는 호출하지 않습니다. 비공개404, 원본 변경 또는 미분석409.')
++def read_analysis(housing_id:HousingId,user:OptionalUser,service:ContentDependency):
++    housing=service.readable(housing_id,user)
++    return public_job(current(service,housing_id),housing)
++@router.post('/housing/{housing_id}/floorplan-analysis',response_description='처리된 매물 자료와 상태',response_model=live.AnalysisView,status_code=202,summary='내 매물 평면도 AI 분석 저장',description='Bearer 인증한 소유자만 실행합니다. 저장된 PNG/JPEG/WebP를 AI로 해석하고 검증 결과를 같은 매물에 영구 저장합니다. 완료된 같은 원본은 재사용합니다. 실제 AI 사용량이 발생하며 가구 이동은 AI를 재호출하지 않습니다. 타인403, 파일없음409, PDF·이미지형식415, 키누락503, 동시요청429.')
++def start_analysis(housing_id:HousingId,body:StartRequest,user:CurrentUser,service:ContentDependency):
++    housing=service.writable(housing_id,user);file=source(service,housing_id);db=service.repository.session
++    previous=db.scalar(select(Analysis).where(Analysis.housing_id==housing_id,Analysis.request_id==body.request_id))
++    if previous:
++        if previous.source_file_id!=file.id:raise ServiceError(409,'analysis_request_conflict','다른 평면도에 사용한 요청 ID입니다.')
++        return public_job(previous,housing)
++    old=latest(service,housing_id)
++    if old and old.source_file_id==file.id and old.source_sha256==file.sha256 and public_job(old,housing)['status'] in ('ready','running'):return public_job(old,housing)
++    raw=file_path(file.id).read_bytes()
++    if file.content_type=='application/pdf':raise ServiceError(415,'image_required','AI 분석에는 평면도를 PNG/JPEG/WebP 이미지로 올려주세요. PDF 원본은 서버에 보관돼요.')
++    image=cv2.imdecode(np.frombuffer(raw,dtype=np.uint8),cv2.IMREAD_COLOR)
++    if image is None or image.shape[0]*image.shape[1]>24000000:raise ServiceError(415,'image_invalid','분석 가능한 24메가픽셀 이하 이미지가 필요해요.')
++    if hashlib.sha256(raw).hexdigest()!=file.sha256:raise ServiceError(409,'source_changed','평면도 원본을 다시 확인해주세요.')
++    aid=uuid4()
++    src={'id':str(housing_id),'label':housing.title,'image_url':f'/backend/api/housing/{housing_id}/attachments/{file.id}','source_url':housing.source_url or '', 'image_sha256':file.sha256}
++    db.add(Analysis(id=aid,housing_id=housing_id,request_id=body.request_id,source_file_id=file.id,source_sha256=file.sha256,data={}))
++    db.flush()
++    job=live.start(str(housing_id),body.request_id,uploaded=(src,raw),analysis_id=aid.hex,on_complete=lambda result:persist_result(housing_id,aid,result))
++    record=db.get(Analysis,aid);record.data=job;db.commit();db.refresh(record)
++    return public_job(record,housing)
++@router.post('/housing/{housing_id}/activity/evaluate',response_description='처리된 매물 자료와 상태',response_model=EvaluationResponse,summary='저장 도면의 가구 이동 경로 계산',description='공개 매물 또는 인증한 소유자의 현재 AI 공간으로 휠체어·가구 배치를 계산합니다. 책상 앞면과 침대 양옆 중 한쪽 접근을 판정하며 AI는 호출하지 않습니다. 비공개404, 도면·분석ID 불일치409, 배치 오류422. 탐색 미해결은 unknown입니다.')
++def evaluate_housing(housing_id:HousingId,body:Evaluate,user:OptionalUser,service:ContentDependency):
++    service.readable(housing_id,user);row=current(service,housing_id)
++    if body.plan_id!=str(housing_id) or body.analysis_id!=row.id.hex or row.data.get('status')!='ready':raise ServiceError(409,'analysis_mismatch','현재 매물의 최신 분석으로 다시 계산해주세요.')
++    result=evaluate(body,case=deepcopy(row.data.get('case') or row.data['plan']))
++    result['plan_id']=str(housing_id)  # Imported geometry retains its historical source id internally.
++    result['analysis_id']=row.id.hex
++    return result
++
++from .schemas import ContentRead, AttachmentRead
++from app.domains.housing.schemas import HousingRead
++class HousingBundle(ApiModel):
++    housing: HousingRead = Field(description='서버 매물 기본 정보')
++    content: ContentRead | None = Field(description='서버 부가자료; 아직 저장하지 않았으면 null')
++    attachments: list[AttachmentRead] = Field(description='같은 매물의 첨부 메타데이터')
++    analysis: live.AnalysisView | None = Field(description='현재 원본과 일치하는 AI 분석; 미분석·원본 변경은 null')
++@router.get('/housing/{housing_id}/bundle',response_description='처리된 매물 자료와 상태',response_model=HousingBundle,summary='매물 통합 자료 조회',description='공개 매물 또는 인증한 소유자의 기본 정보·사진·평면도·접근성·AI 분석을 같은 매물 ID로 조회합니다. 소유자 외에는 상세주소를 숨기고 비공개 매물은404입니다. AI 호출·브라우저 자료 의존이 없습니다.')
++def bundle(housing_id:HousingId,user:OptionalUser,service:ContentDependency):
++    housing=service.readable(housing_id,user)
++    content=service.content(housing_id,user) if service.repository.document(HousingContent,housing_id) else None
++    try:job=public_job(current(service,housing_id),housing)
++    except ServiceError as error:
++        if error.status_code!=409:raise
++        job=None
++    return HousingBundle(housing=housing,content=content,attachments=service.attachments(housing_id,user),analysis=job)
+diff --git a/backend/app/domains/content/activity_models.py b/backend/app/domains/content/activity_models.py
+new file mode 100644
+index 0000000..efa01a4
+--- /dev/null
++++ b/backend/app/domains/content/activity_models.py
+@@ -0,0 +1,17 @@
++"""매물별 AI 도면 작업과 결과를 PostgreSQL에 영구 보관한다."""
++from datetime import datetime
++from uuid import UUID, uuid4
++from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint, func
++from sqlalchemy.dialects.postgresql import JSONB
++from sqlalchemy.orm import Mapped, mapped_column
++from app.core.database import Base
++class HousingActivityAnalysis(Base):
++    __tablename__='housing_activity_analyses'
++    __table_args__=(UniqueConstraint('housing_id','request_id',name='activity_request_unique'),)
++    id: Mapped[UUID] = mapped_column(primary_key=True,default=uuid4)  # 분석 ID
++    housing_id: Mapped[UUID] = mapped_column(ForeignKey('housing.id',ondelete='CASCADE'),index=True)  # 소속 매물
++    request_id: Mapped[UUID] = mapped_column()  # 중복 요청 방지
++    source_file_id: Mapped[UUID] = mapped_column()  # 당시 첨부 ID
++    source_sha256: Mapped[str] = mapped_column(String(64))  # 원본 버전
++    data: Mapped[dict] = mapped_column(JSONB)  # 공간·상태·모델·출처
++    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True),server_default=func.now())  # 시작 시각
+diff --git a/backend/app/domains/content/registration_router.py b/backend/app/domains/content/registration_router.py
+new file mode 100644
+index 0000000..1a740ae
+--- /dev/null
++++ b/backend/app/domains/content/registration_router.py
+@@ -0,0 +1,18 @@
++"""Atomic browser registration; attachment bytes are uploaded before this transaction."""
++from fastapi import APIRouter
++from pydantic import Field
++from app.core.schemas import ApiModel
++from app.domains.auth.dependencies import CurrentUser
++from app.domains.housing.schemas import HousingUpdate
++from .dependencies import ContentDependency
++from .router import HousingId
++from .schemas import ContentWrite, ContentRead
++from app.core.openapi import error_responses
++router=APIRouter(tags=['content'],responses=error_responses(401,403,404,409,413,415,422,503))
++class RegistrationWrite(ContentWrite):
++    housing: HousingUpdate = Field(description='함께 저장할 기본 매물 정보. 첨부 업로드 후 같은 트랜잭션에서 공개')
++@router.put('/housing/{housing_id}/registration',response_description='처리된 매물 자료와 상태',response_model=ContentRead,summary='매물 등록 정보 통합 저장',description='소유자 인증이 필요합니다. 기본 정보·공개 여부와 부가정보를 같은 트랜잭션에서 저장합니다. 첨부는 먼저 업로드하며 저장 버전 충돌409, 타인403, 잘못된 첨부422입니다.')
++def save_registration(housing_id:HousingId,body:RegistrationWrite,user:CurrentUser,service:ContentDependency):
++    housing=service.writable(housing_id,user)
++    for key,value in body.housing.model_dump(exclude_unset=True,mode='python').items():setattr(housing,key,value)
++    return service.save_content(housing_id,user,ContentWrite(expected_revision=body.expected_revision,data=body.data))
+diff --git a/backend/tests/test_unified_housing.py b/backend/tests/test_unified_housing.py
+new file mode 100644
+index 0000000..9f8e9bf
+--- /dev/null
++++ b/backend/tests/test_unified_housing.py
+@@ -0,0 +1,107 @@
++"""PostgreSQL cross-client persistence, ownership, atomic edits and saved-AI computation."""
++from copy import deepcopy
++from datetime import datetime,timezone
++from uuid import UUID,uuid4
++import cv2
++import numpy as np
++import pytest
++from sqlalchemy.orm import Session
++from test_basic_api import engine,session,client,account,create_housing,register,pytestmark
++from test_activity_live import runtime
++from app.domains.content import activity
++from app.domains.content.activity_models import HousingActivityAnalysis
++from app.domains.content.models import HousingContent
++from app.domains.housing.models import Housing
++from app.domains.users.models import User
++
++def upload(client,headers,hid,kind='floorplan',value=240):
++    _,encoded=cv2.imencode('.png',np.full((40,40,3),value,dtype=np.uint8))
++    r=client.post('/api/housing/'+hid+'/attachments',params={'kind':kind,'filename':'도면.png'},headers=headers|{'Content-Type':'image/png'},content=encoded.tobytes())
++    assert r.status_code==201,r.text
++    return r.json(),encoded.tobytes()
++
++def test_cross_client_bundle_files_private_access_and_atomic_conflict(client,account,monkeypatch,tmp_path):
++    monkeypatch.setenv('MOVEHOUSE_UPLOAD_DIR',str(tmp_path));_,headers=account
++    h=create_housing(client,headers).json();hid=h['id']
++    image,raw=upload(client,headers,hid);photo,_=upload(client,headers,hid,'photo')
++    data={'detail_address':'비공개 301호','photo_ids':[photo['id']],'floorplan_file_id':image['id'],'registration':{'corridor_width':{'kind':'unknown','reference':'unsure'},'entrance_door_width_cm':'91','threshold_presence':None},'additional_information':'등록자가 확인한 내용'}
++    path='/api/housing/'+hid
++    assert client.get(path+'/bundle').status_code==404
++    saved=client.put(path+'/registration',headers=headers,json={'expected_revision':0,'housing':{'title':'서버 통합 저장','is_published':True},'data':data})
++    assert saved.status_code==200,saved.text
++    public=client.get(path+'/bundle').json()
++    assert public['housing']['title']=='서버 통합 저장'
++    assert public['content']['data']['detail_address'] is None
++    assert public['content']['data']['registration']['entrance_door_width_cm']=='91'
++    assert public['content']['data']['registration']['threshold_presence'] is None
++    assert client.get(path+'/attachments/'+image['id']).content==raw
++    # Stale update must not modify the basic record or erase any content.
++    rejected=client.put(path+'/registration',headers=headers,json={'expected_revision':0,'housing':{'title':'덮어쓰기 금지'},'data':{}})
++    assert rejected.status_code==409
++    # Test fixture reuses a Session; explicitly roll back the failed request as production close does.
++    from app.core.database import get_session
++    from app.main import app
++    gen=app.dependency_overrides[get_session]();db=next(gen);db.rollback()
++    assert client.get(path+'/bundle').json()['housing']['title']=='서버 통합 저장'
++    _,other=register(client,'other-server@example.com')
++    assert client.put(path+'/registration',headers=other,json={'expected_revision':1,'housing':{'title':'타인 수정'},'data':{}}).status_code==403
++    assert client.get(path+'/bundle',headers=headers).json()['content']['data']['detail_address']=='비공개 301호'
++
++def test_ai_saved_geometry_survives_memory_loss_and_edits_never_call_ai(client,session,account,runtime,monkeypatch,tmp_path):
++    monkeypatch.setenv('MOVEHOUSE_UPLOAD_DIR',str(tmp_path));_,headers=account
++    queue,case,calls,_=runtime
++    h=create_housing(client,headers,is_published=True).json();hid=h['id']
++    image,_=upload(client,headers,hid)
++    saved=client.put('/api/housing/'+hid+'/content',headers=headers,json={'expected_revision':0,'data':{'floorplan_file_id':image['id']}})
++    assert saved.status_code==200
++    def persist(housing_id,aid,job):
++        record=session.get(HousingActivityAnalysis,aid);record.data={**activity.live._view(job),'case':deepcopy(job.get('case'))};session.commit()
++    monkeypatch.setattr(activity,'persist_result',persist)
++    path='/api/housing/'+hid+'/floorplan-analysis';request={'request_id':str(uuid4())}
++    started=client.post(path,headers=headers,json=request)
++    assert started.status_code==202,started.text
++    assert client.post(path,headers=headers,json=request).json()==started.json()
++    assert len(queue.calls)==1
++    queue.run()
++    ready=client.get(path);assert ready.status_code==200,ready.text
++    job=ready.json();assert job['status']=='ready',job
++    activity.live._jobs.clear();activity.live._requests.clear()
++    assert client.get(path).json()==job
++    body={'plan_id':hid,'analysis_id':job['analysis_id'],'targets':['kitchen'],'furniture':[]}
++    for rotation in (0,90,180,270):
++        body['furniture']=[{'id':'desk','label':'책상','x':350,'y':250,'width':60,'depth':40,'rotation':rotation}]
++        response=client.post('/api/housing/'+hid+'/activity/evaluate',json=body)
++        assert response.status_code==200,response.text
++        assert response.json()['analysis_id']==job['analysis_id']
++        assert response.json()['plan_id']==hid
++    assert len(calls)==1
++    replacement,_=upload(client,headers,hid,value=180)
++    assert client.put('/api/housing/'+hid+'/content',headers=headers,json={'expected_revision':1,'data':{'floorplan_file_id':replacement['id']}}).status_code==200
++    assert client.get(path).status_code==409
++    assert client.get('/api/housing/'+hid+'/bundle').json()['analysis'] is None
++    assert client.post('/api/housing/'+hid+'/activity/evaluate',json=body).status_code==409
++    assert session.get(HousingActivityAnalysis,UUID(job['analysis_id'])) is not None
++
++def test_worker_commits_result_using_independent_database_session(engine,monkeypatch):
++    monkeypatch.setattr(activity,'get_engine',lambda:engine)
++    owner,hid,aid=uuid4(),uuid4(),uuid4()
++    with Session(engine) as db:
++        db.add(User(id=owner,email=str(owner)+'@test.example',name='테스트',password_hash='unused',consented_at=datetime.now(timezone.utc)));db.flush()
++        db.add(Housing(id=hid,owner_id=owner,title='독립 세션',address='서울',region='서울',housing_type='원룸',source_type='demo_sample',source_name='테스트'));db.flush()
++        db.add(HousingActivityAnalysis(id=aid,housing_id=hid,request_id=uuid4(),source_file_id=uuid4(),source_sha256='a'*64,data={'status':'running'}));db.commit()
++    activity.persist_result(hid,aid,{'status':'failed','message':'테스트 실패 저장','error_code':'provider_timeout'})
++    with Session(engine) as db:
++        assert db.get(HousingActivityAnalysis,aid).data['status']=='failed'
++        db.delete(db.get(Housing,hid));db.delete(db.get(User,owner));db.commit()
++
++def test_recommendations_use_public_server_catalog_and_unknowns_remain_unknown(client,account,monkeypatch):
++    from app.activity import broker_store
++    monkeypatch.setattr(broker_store,'listings',lambda:pytest.fail('legacy SQLite must not be read'))
++    _,headers=account
++    public=create_housing(client,headers,is_published=True).json()
++    private=create_housing(client,headers,title='비공개').json()
++    response=client.post('/api/recommendations/housing',json={})
++    assert response.status_code==200,response.text
++    data=response.json();assert data['items']==[]
++    assert [r['listing']['id'] for r in data['others']]==[public['id']]
++    assert all(r['listing']['id']!=private['id'] for r in data['others'])

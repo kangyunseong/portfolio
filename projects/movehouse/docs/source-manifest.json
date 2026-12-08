@@ -1,0 +1,737 @@
+{
+  "source_commit": "bdfbae148c151d57c5474c936d56e7fe5fb3bade",
+  "note": "원본 코드의 출처. 채용용 변경은 adaptations.md와 비교한다. 전체 팀 코드의 개인 저작을 주장하지 않는다.",
+  "files": [
+    {
+      "source_path": "backend/alembic.ini",
+      "showcase_path": "backend/alembic.ini",
+      "git_blob": "8d81203804198a7343ecdce0342d24a74db78af8",
+      "source_sha256": "4be35c86b24192bde1327811488c4fcbc1f446b8c1e688fbbcba8f27640a252b",
+      "showcase_sha256": "4be35c86b24192bde1327811488c4fcbc1f446b8c1e688fbbcba8f27640a252b",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/__init__.py",
+      "showcase_path": "backend/app/__init__.py",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "showcase_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/activity/__init__.py",
+      "showcase_path": "backend/app/activity/__init__.py",
+      "git_blob": "4c39a5c177188e9e93ac4af4e64c9760161c8c49",
+      "source_sha256": "e69fa434f729b1806dfdadc50092b978bcf6ad83ec218fa77970ca55543a7eee",
+      "showcase_sha256": "e69fa434f729b1806dfdadc50092b978bcf6ad83ec218fa77970ca55543a7eee",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/activity/broker_api.py",
+      "showcase_path": "backend/app/activity/broker_api.py",
+      "git_blob": "b2a845b45b9e77d8e2e3c2e6b1a4acccfb75b68f",
+      "source_sha256": "4eeecc096ede9a683d4606db1c63e2aace9a44ebf37267c0c91d5cee6c4f5815",
+      "showcase_sha256": "e57ca7589a72819b21009cff95ddf5784ec4ff10a853e698a8b5a60cf73734cf",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/activity/broker_store.py",
+      "showcase_path": "backend/app/activity/broker_store.py",
+      "git_blob": "1c2f5765c0d3c7cd1af86297d387250475e9a722",
+      "source_sha256": "e0df72d1a0092466832239a9c3a38d14f6f85e57edb61179968578a1d26035e0",
+      "showcase_sha256": "bcffe4f313397ca19f9af4506bf543b94a05c2597539b1b6ec3a3483cae7eb31",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/activity/calculator.py",
+      "showcase_path": "backend/app/activity/calculator.py",
+      "git_blob": "8a854e9e226ed92150d0b186cf7a9b49d6257c47",
+      "source_sha256": "56375fae2ff2d2230acb538f4dfb65a0376d5b53e435171b90171a382c13890f",
+      "showcase_sha256": "5383f68836b9e25f741ff84bc1e84042e7596555543de536ed89f95211a20fde",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/activity/extraction/__init__.py",
+      "showcase_path": "backend/app/activity/extraction/__init__.py",
+      "git_blob": "20066690696722a342a6979ab5152034b4f6ad00",
+      "source_sha256": "c0ceb204f6c3721a13d942db2a538b162fff203d4cf24332ee4ca9b12cf09b6c",
+      "showcase_sha256": "c0ceb204f6c3721a13d942db2a538b162fff203d4cf24332ee4ca9b12cf09b6c",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/activity/extraction/dimensions.py",
+      "showcase_path": "backend/app/activity/extraction/dimensions.py",
+      "git_blob": "346aa1566c21066e7c6ba8ad682afc868e89cf50",
+      "source_sha256": "3d50044588561398a8cbecc005e53009665921e38ab65030bbe2ef9b5e932746",
+      "showcase_sha256": "063fd25f1beac66f0179db8d1b96869ac480ee24f38439f2842f7be7032b3d24",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/activity/extraction/evidence.py",
+      "showcase_path": "backend/app/activity/extraction/evidence.py",
+      "git_blob": "f893b2160498e2fd66c65f51fa3b938839e50545",
+      "source_sha256": "cf36a61ae2a19608fbbbe8300055770ea011e0f3b33ec02b6c691e53c66519c3",
+      "showcase_sha256": "94a9407753cafed215caba6c483622feea4da37e62e704201a96181398546636",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/activity/extraction/prompt.py",
+      "showcase_path": "backend/app/activity/extraction/prompt.py",
+      "git_blob": "5fcf8bea2f35de7d8c7638d8ec9a89c0cdf09573",
+      "source_sha256": "e280c02f499e19e4abaab7fdf61aab51bd01ea6b0ac75517a1b786449b7314c4",
+      "showcase_sha256": "6ea568e0b288f806cfc92fb322ccb13fea60fb5a3e03b8d820294db368e0eaac",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/activity/extraction/provider_schema.py",
+      "showcase_path": "backend/app/activity/extraction/provider_schema.py",
+      "git_blob": "d65053a1f71ab6596b04400dd80dc470a03ee72f",
+      "source_sha256": "76b5b5cede9673d875bccbd1346cf9d34542b727c84992588251c0054d3b1601",
+      "showcase_sha256": "9abe36cb08fc60a400afd883337f4f650c287730b5f4b91ffb810523830dfe87",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/activity/extraction/validation.py",
+      "showcase_path": "backend/app/activity/extraction/validation.py",
+      "git_blob": "b8236bfe7411784c0dba82bd6b119a3fbed1e0b1",
+      "source_sha256": "ba05c69a7045d14c0fdfbeccc0eb2c5e568ed70967747ad35049d58216f843a5",
+      "showcase_sha256": "949f9c82af988f20b69d713ad3054953dca63f03cf10c1d647dc09231ba45b6d",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/activity/extraction/vision.py",
+      "showcase_path": "backend/app/activity/extraction/vision.py",
+      "git_blob": "ff7b009796b9f71820250ff8bb7d26cd32fb0410",
+      "source_sha256": "90cdb8788ef1279f99cde1dd704add68b95d5cf10bfe568f5fa9e868de00fab3",
+      "showcase_sha256": "2fa367ea472d5f2033c4c699dbd488b272f087b3d365adbd04f0f2fa658f266a",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/activity/extraction/walls.py",
+      "showcase_path": "backend/app/activity/extraction/walls.py",
+      "git_blob": "5360d70978e47b7be4265dd5210983acb33c8f2f",
+      "source_sha256": "858016bc1af8cac530680c8f39bcf89511784924e75a6736c46e197554cf2059",
+      "showcase_sha256": "03c68a80745a3df3171224e583a683aa5ecd0c79a07e0375442dc7353d960f1d",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/activity/live_analysis.py",
+      "showcase_path": "backend/app/activity/live_analysis.py",
+      "git_blob": "6e5d3a2ce79689f8fa775c7b3d2dd556625d7529",
+      "source_sha256": "1f1aa1c951eb67e2d785d062c31ecf5fd7eaba3d3ea098c58a2c087a7aab88a6",
+      "showcase_sha256": "c45c700f44affaf9cfa50eacaeca04cad972aa06c76105dee708002fd6f28b10",
+      "change": "showcase_adaptation_documented"
+    },
+    {
+      "source_path": "backend/app/activity/motion.py",
+      "showcase_path": "backend/app/activity/motion.py",
+      "git_blob": "225ff199d5a7802cea34547c2cecf37031852a98",
+      "source_sha256": "f304214cb5b0c201b7e3a6da4967f558134e8c372a0676b48721bb5e910bea44",
+      "showcase_sha256": "640db4a419dbaf56531861fa2f5e1e7938a4996158db72015f8a69481c547cf2",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/activity/recommendation_ai.py",
+      "showcase_path": "backend/app/activity/recommendation_ai.py",
+      "git_blob": "526b1b923c955145d175b828c135e00c452aad92",
+      "source_sha256": "03dc632f0de4b91640b408b115e8bc88688715a913df6d7a5d5bf47f147865ec",
+      "showcase_sha256": "5a3e205948dd42086bd40fffd4d8b42cf887282ece8b3ef6ce4abc2243d874d6",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/activity/recommendations.py",
+      "showcase_path": "backend/app/activity/recommendations.py",
+      "git_blob": "fee78dbeda415847f3753dfca4dcd7f90b2b0aee",
+      "source_sha256": "2bd7ef907bfd7d40fd99989b83da4f1eabfa97daa666f524c9474bff30a8add7",
+      "showcase_sha256": "055a353cce4700b6ca8fa67595eb191691ba54d42e6b7575cc3424d5f08fdf94",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/activity/route_checks.py",
+      "showcase_path": "backend/app/activity/route_checks.py",
+      "git_blob": "3abc0eff7c292e0138bb6e94c91fb23d0892957f",
+      "source_sha256": "25880c42a667d6b82bfad667d2032bbc92eb3f5ffd55de0789670967c21b10ea",
+      "showcase_sha256": "4aae3b98004e2a49a64ebb07c5bcd5fc6861e28b8e9ebdc9c1ef3a0eeac20037",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/core/__init__.py",
+      "showcase_path": "backend/app/core/__init__.py",
+      "git_blob": "7a256f8684d6cf2753dab0579238eda50c43aa8f",
+      "source_sha256": "937301a232c2f0aa01d8cb9e87f8c4385392fac6c31deb53fbe3efdde2fe73db",
+      "showcase_sha256": "937301a232c2f0aa01d8cb9e87f8c4385392fac6c31deb53fbe3efdde2fe73db",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/core/database.py",
+      "showcase_path": "backend/app/core/database.py",
+      "git_blob": "851b9e036d3cf3c56fdb1acfbde4e239cbdfd584",
+      "source_sha256": "50839243240e70f271eee96dc8fb006568a5ef7be1b1a4f419184a40357550e3",
+      "showcase_sha256": "468ec2b030bf9a6b8ec1e72828a1349213b7419d5aa4ab51097836d9bbb4bdc6",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/core/dependencies.py",
+      "showcase_path": "backend/app/core/dependencies.py",
+      "git_blob": "aea67c526f9e1c4665398dd7f08c4b70380d6bf3",
+      "source_sha256": "e33e1d66e0c8e9bec525a3fa32da1b2da15b31e5bf76e50c6bc87144ac20cecc",
+      "showcase_sha256": "e33e1d66e0c8e9bec525a3fa32da1b2da15b31e5bf76e50c6bc87144ac20cecc",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/core/errors.py",
+      "showcase_path": "backend/app/core/errors.py",
+      "git_blob": "f4096e40292e25e279f4e7a276ecef27484f5c75",
+      "source_sha256": "c127fa43c6ed7c80bef206fb64d3bb7a971bfedc7a0573d60342eb2200fc49e4",
+      "showcase_sha256": "c127fa43c6ed7c80bef206fb64d3bb7a971bfedc7a0573d60342eb2200fc49e4",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/core/http.py",
+      "showcase_path": "backend/app/core/http.py",
+      "git_blob": "8b278b07bf7253d42945aa93897d8791c37e7b57",
+      "source_sha256": "77dd7e7a6db4ed11cad4ace99d4b53b9f5f6ea02feba1f36c4a06ee579dde1d8",
+      "showcase_sha256": "295dd96acdf939b86d3125176f09703c23f82556c2600c3912872c9fa0aef9e8",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/core/openapi.py",
+      "showcase_path": "backend/app/core/openapi.py",
+      "git_blob": "009a11a9db3bb18794b23fd5fdca81cbb4c4df53",
+      "source_sha256": "037682bdbfb5ab1f0117f3b6e41dacef8faba0d408dab49959368888c45f0fd9",
+      "showcase_sha256": "8aafc35c4a2d8c3ebf2ce8796dcfb393d77ad29528a521b3ef4367120202c845",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/core/schemas.py",
+      "showcase_path": "backend/app/core/schemas.py",
+      "git_blob": "6763dba144b53855db36c4b591a3242395f7a38d",
+      "source_sha256": "e24d6846fb2774ea6d5b37e584ab2f7d626513dd4e89a575c043d4b47f40724a",
+      "showcase_sha256": "622ebe6931fafb4f0cd42da2e7f939f6365588d3df97ad61013605d945a436f0",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/__init__.py",
+      "showcase_path": "backend/app/domains/__init__.py",
+      "git_blob": "e037405b8d9d5b5913ed8caecb038f3222fbca47",
+      "source_sha256": "41764cadefee5683004ab93afa8ff18f84af2b0f4128021ab070b36ea30f47ea",
+      "showcase_sha256": "41764cadefee5683004ab93afa8ff18f84af2b0f4128021ab070b36ea30f47ea",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/domains/auth/__init__.py",
+      "showcase_path": "backend/app/domains/auth/__init__.py",
+      "git_blob": "58443a0abcd810c2729eb536693e6996bc69e650",
+      "source_sha256": "6d66b3b1e1f4c7685dc06cb8ff066695f7a09cfe6852cc9b26faeb979eeb6494",
+      "showcase_sha256": "6d66b3b1e1f4c7685dc06cb8ff066695f7a09cfe6852cc9b26faeb979eeb6494",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/domains/auth/dependencies.py",
+      "showcase_path": "backend/app/domains/auth/dependencies.py",
+      "git_blob": "4789c7a53f2b6ab56c88a48066ac4b724fcd3a2a",
+      "source_sha256": "ad5f60ea9f6bf56e90a7340116314ea707526fca5e9191ad1b4a6ee583b29e17",
+      "showcase_sha256": "c0ebdb86f3073f56cb708f6ff73ccf35e02777dba9575514191832cfebb82b41",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/auth/models.py",
+      "showcase_path": "backend/app/domains/auth/models.py",
+      "git_blob": "79444c34419888e604cd9c1e7c6acf00c799472f",
+      "source_sha256": "296f295a02efe436eab33d02684867950d49f694f0e797168d76e85ab6822562",
+      "showcase_sha256": "a37c31bddc7716acf78f42cc8e26abd590cf925a2aafaf3aa8690ee78c53c674",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/auth/repository.py",
+      "showcase_path": "backend/app/domains/auth/repository.py",
+      "git_blob": "9114019ae44258957f62fe465744b96d84561985",
+      "source_sha256": "38cb8d9f945890de61f9af8f0c5529a2ffbdd9e400a687604b6388613cf37a57",
+      "showcase_sha256": "526cbca98cf3313ed6cb926420579aad386cceaf9b06e1f53bb9454b8e508db8",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/auth/router.py",
+      "showcase_path": "backend/app/domains/auth/router.py",
+      "git_blob": "a26271b7afd39ee4452f153cbcc5bf378db12edb",
+      "source_sha256": "9b2121de321111c62c28936a9e610219c0f2899a6619de570cd1a5c061207fab",
+      "showcase_sha256": "d8e9426daaeb592a642c39a2128b6d82b1de86f165a59fad7de3234f4807af82",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/auth/schemas.py",
+      "showcase_path": "backend/app/domains/auth/schemas.py",
+      "git_blob": "d68057cb2389c68d7d0b2ccb97ccac59ef78cdab",
+      "source_sha256": "bf4cc889033a20cb01e1cf7163c1c540027c0d8404c7601b3898a90e3ff41bbf",
+      "showcase_sha256": "e89ac6d09faab038f8af569d4f7a94779944461721e9b09a223bb5400464c85d",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/auth/service.py",
+      "showcase_path": "backend/app/domains/auth/service.py",
+      "git_blob": "4fe281db8223bf1c56bbc6b43b505cc8f6f93a5d",
+      "source_sha256": "cb632c25b7f5fb205206a6a7c9e8f19dab82d450da29f20353bd4be79a34c2e1",
+      "showcase_sha256": "135264e671ae33ac4c24e9ed371ed23057d5417cc075480dcca57f7d0c010a6d",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/content/__init__.py",
+      "showcase_path": "backend/app/domains/content/__init__.py",
+      "git_blob": "f7f5b48b2df809e264b110ebaafeb8cb1eb1c4a4",
+      "source_sha256": "69234e5e390b5c7bf9ad75b141b292088639bced72804ab71a3a60162b443fcd",
+      "showcase_sha256": "69234e5e390b5c7bf9ad75b141b292088639bced72804ab71a3a60162b443fcd",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/domains/content/activity.py",
+      "showcase_path": "backend/app/domains/content/activity.py",
+      "git_blob": "a2960219b93c79bfc1e9e47d5ec0479d894ae7da",
+      "source_sha256": "344ee911d2e514b7cb3609fb2f21b9e944c95c86baa95bf2d7a4d488112ced74",
+      "showcase_sha256": "531af6060486791c6041f4b8d3edf3b83e94da6d0049609d467b618840a4a0f6",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/content/activity_models.py",
+      "showcase_path": "backend/app/domains/content/activity_models.py",
+      "git_blob": "efa01a48302ba1b8cd3e1d2cb447d5a4ccfec416",
+      "source_sha256": "a8385d7fa0f1acb4b4773828e2ddf6a2649a9bb6fd5b21e4c687f0ed356054d9",
+      "showcase_sha256": "ba20d60bd6d7c1ac9f8f32a0b09ab30a5dcb62e102d0fb93c5e3b0b98452b6c9",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/content/dependencies.py",
+      "showcase_path": "backend/app/domains/content/dependencies.py",
+      "git_blob": "259a9224aa46d50296f4b940cdfe81c3defe37f7",
+      "source_sha256": "f2b55b97c787218b8e5cf2c82de2404736e30aa6c93e7ad3b5f9c70e7a0cba66",
+      "showcase_sha256": "f2b55b97c787218b8e5cf2c82de2404736e30aa6c93e7ad3b5f9c70e7a0cba66",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/domains/content/files.py",
+      "showcase_path": "backend/app/domains/content/files.py",
+      "git_blob": "8a46c6e4d55a85de02215b139d792ff30899a30d",
+      "source_sha256": "0948b6ae7121067d0208405000989b8f8e922799b21197a1d4def41aeedca2bd",
+      "showcase_sha256": "f85404359031a0a38f9114875aaca2d75b2b1ed4df27c3c571eae0e5cd90a5f8",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/content/models.py",
+      "showcase_path": "backend/app/domains/content/models.py",
+      "git_blob": "89af7b0667b292381306f6343c3b647fa303d7f9",
+      "source_sha256": "9eba56b2b200cefb12bd5c3e22d85ddad254c4493af217157d76abf067433db8",
+      "showcase_sha256": "7d1962fd722e4911e3c446c782fa54e6cd2eb453389825bd35e61c8f352779c3",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/content/nearby.py",
+      "showcase_path": "backend/app/domains/content/nearby.py",
+      "git_blob": "93ccbd66f80f6a9e3b7e5a64f6e5417f37dbdc02",
+      "source_sha256": "cef95124500f6d1872d664ce09bdfd5797463d9384b036e1049e452c684580a2",
+      "showcase_sha256": "b95fb519f37abe72117ee121b519f09868c63bc50ca87b6fc207e51892dc98c5",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/content/recommendations.py",
+      "showcase_path": "backend/app/domains/content/recommendations.py",
+      "git_blob": "ad062dfafac7f481a1336b909e7fdbd7ad90297c",
+      "source_sha256": "97a2e0b80e686e9ed695a885ee80b881589fab64d9426faa3d1c6db3d16da797",
+      "showcase_sha256": "f1d9813a02a44b64eb4be6237f110bc7a4f2de2208689b7109e6690e99cfa4ac",
+      "change": "showcase_adaptation_documented"
+    },
+    {
+      "source_path": "backend/app/domains/content/registration.py",
+      "showcase_path": "backend/app/domains/content/registration.py",
+      "git_blob": "fa0a3c8af20b0736dd7f91cf8ee9ff4199ca0664",
+      "source_sha256": "02c2f70311a3651159d06f8d6af268d583df49ffd6f1b65a3e190d01305941f4",
+      "showcase_sha256": "00a060c6a820f3927303a13cbbe134eabb63dbacc19eb567f8253d1f4da08508",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/content/registration_router.py",
+      "showcase_path": "backend/app/domains/content/registration_router.py",
+      "git_blob": "1a740ae8e40844b04547f6d3b24b2b50d8309eb5",
+      "source_sha256": "3bc35b41abec527eff29702df94bb440c14dd325a914f8d365034ac0b6c0b5f6",
+      "showcase_sha256": "b8b34276b69edbe766b24e3223743d7f6fb9f48f44de13c2db28b41b93714b52",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/content/repository.py",
+      "showcase_path": "backend/app/domains/content/repository.py",
+      "git_blob": "9790ab5e3526806ea286af7c19668273392273da",
+      "source_sha256": "6d1a92e4d45d6185f14b782ce066fa0422b493ffb2d232d6ec1f426800796a43",
+      "showcase_sha256": "36bf568c71a12e8386bf26890f5c6f35c3a029a61f56907ff0768cebea433a8b",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/content/router.py",
+      "showcase_path": "backend/app/domains/content/router.py",
+      "git_blob": "3789e87c2e0c39ceabec7e40969d8e450448c880",
+      "source_sha256": "2fb01ee876f2b69e65b3942feb9c88d22b65a82e4e27dce3632eae4da15e64d6",
+      "showcase_sha256": "f1de8c2285d8d7e211a8ea5a061a1b3530f2edcdd544a294ea68279fd48edd09",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/content/schemas.py",
+      "showcase_path": "backend/app/domains/content/schemas.py",
+      "git_blob": "f40fcc51583f6d5f81e65c6ccb9db73bd2458658",
+      "source_sha256": "82d3bdb4852cece75345696660ab51392bf54a13c25c7adc341150f982102ade",
+      "showcase_sha256": "678f30f659cf94dddce4c0d9f5fae4b9f53f3df89160faa37418ccbeecad21b8",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/content/service.py",
+      "showcase_path": "backend/app/domains/content/service.py",
+      "git_blob": "02fa5d5e83fcd9c4a4d1502ffc4f0d1492a4a8e8",
+      "source_sha256": "96958cfdf1aff5979226674b0bcdeba3129314e196a2791457447a6a4245b950",
+      "showcase_sha256": "7929074fb418a27fa5ba576e65fed48dbdf23a0f4d7f089d59bfe4418a68819e",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/housing/__init__.py",
+      "showcase_path": "backend/app/domains/housing/__init__.py",
+      "git_blob": "9885def63b715ba8c0ea2866bc464da492231720",
+      "source_sha256": "e3c99d01292089de150611001f96feb34b04813e63782d873283315aaed0cf5f",
+      "showcase_sha256": "e3c99d01292089de150611001f96feb34b04813e63782d873283315aaed0cf5f",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/domains/housing/dependencies.py",
+      "showcase_path": "backend/app/domains/housing/dependencies.py",
+      "git_blob": "2fda0c560bac0d7e5f455506ce01c9df9bdc34df",
+      "source_sha256": "6770f4dd3edca6f7f9d674fe2cf77002c221393f8de2723e6ca847a5c3dcd9c3",
+      "showcase_sha256": "6770f4dd3edca6f7f9d674fe2cf77002c221393f8de2723e6ca847a5c3dcd9c3",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/domains/housing/models.py",
+      "showcase_path": "backend/app/domains/housing/models.py",
+      "git_blob": "66cca639d51539f0a3800faf52b4de25f02f0639",
+      "source_sha256": "09153ccb392ea369737812796b2eac349e4583c243cbf3ba4e85a29da7383c72",
+      "showcase_sha256": "04d0f0f43c4fc499d030f4970637cb466ba6741293ba1e336eafd0cb44583585",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/housing/repository.py",
+      "showcase_path": "backend/app/domains/housing/repository.py",
+      "git_blob": "a59d8aac80267e68915c2594383b4598fc17eac6",
+      "source_sha256": "ea958131dd1fb2ab360faa160311376c38e5bfe6f2f13320b40133333047ead6",
+      "showcase_sha256": "8c759691be1a8a759fea4501305773c294590f856ff26180733efab789bfba4f",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/housing/router.py",
+      "showcase_path": "backend/app/domains/housing/router.py",
+      "git_blob": "b0761085372049965a97a28ec74d329e0346cbdc",
+      "source_sha256": "3dcf9d5d69c4b3cd503210afe5afce50ce86a551ea7f7be2bb92c7d1b1d9da2e",
+      "showcase_sha256": "73d1ed3d9e3a95fe1b0af7edc77f7057f11ac871197a453278120ea4d21c0315",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/housing/schemas.py",
+      "showcase_path": "backend/app/domains/housing/schemas.py",
+      "git_blob": "81b652c02e92db6211897026ba27a5e6e289e224",
+      "source_sha256": "81bf0d55b57b76bcc59a4bc5537afa6de9d690b3b62c518cca74fecd8a26e8b6",
+      "showcase_sha256": "576f39576fde718cc813aa20a8400a2ff49d06d9b0c91e532d84296d17866fca",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/housing/service.py",
+      "showcase_path": "backend/app/domains/housing/service.py",
+      "git_blob": "c276a41d0b5faee630479cfc16911ecc5215473c",
+      "source_sha256": "a0af6f16b3c07c79de6ae1e44cab428acd3c94e71b715764b1acfb16b06299d3",
+      "showcase_sha256": "5f03eab4334b8c56108cbf3bbec04fe76097a060ba860d5e216b182c68b94fe0",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/router.py",
+      "showcase_path": "backend/app/domains/router.py",
+      "git_blob": "a77526965e9d417502480252df2fe505c9f583c9",
+      "source_sha256": "85c02a132d10edd5c209dcec0921a76082c03e2148d450846caaf45cc153376f",
+      "showcase_sha256": "5d799c944e8748c8524df1d4bcffad1ddf44f88418c62e0163ad58e1bd8dbba2",
+      "change": "showcase_adaptation_documented"
+    },
+    {
+      "source_path": "backend/app/domains/users/__init__.py",
+      "showcase_path": "backend/app/domains/users/__init__.py",
+      "git_blob": "d7bafb1ea3b93f1e95f1cf431eae67bc55bbcf1a",
+      "source_sha256": "ff1f8ffeccf675f5b360764092170a66577ff05080e1c222e243fed5b1122b8b",
+      "showcase_sha256": "ff1f8ffeccf675f5b360764092170a66577ff05080e1c222e243fed5b1122b8b",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/domains/users/dependencies.py",
+      "showcase_path": "backend/app/domains/users/dependencies.py",
+      "git_blob": "1895947ffd994b98b86e266e4e0fd75ed720396c",
+      "source_sha256": "5046c7133cffaacf90a2fb1b4ebe4278a94e7c6d3249683a8561aa7d73cee6c4",
+      "showcase_sha256": "5046c7133cffaacf90a2fb1b4ebe4278a94e7c6d3249683a8561aa7d73cee6c4",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/domains/users/models.py",
+      "showcase_path": "backend/app/domains/users/models.py",
+      "git_blob": "9530b2b68a15fd917b86f5c36a279647d77127c5",
+      "source_sha256": "a6cbf73d1078a7ecb042b5c7848f521dc35a0e3c2902b896cbb63f5dad4ee21d",
+      "showcase_sha256": "05b8daa5b6c1a69a4ac359c22afd4c2a94a9e2c7eb5c0109e7243b788df45a83",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/users/repository.py",
+      "showcase_path": "backend/app/domains/users/repository.py",
+      "git_blob": "d653570dc0eb3d3bcb0cc8f06f3e459c4b2672c6",
+      "source_sha256": "ac4e0a5b902863f530b1ed7993c79930624e3c7f5a744f4ef29d397971076c1f",
+      "showcase_sha256": "e36ad7fbfe989a8c87974278cb3ad1369bc6687b8af426a51489a6101b1afa5d",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/users/router.py",
+      "showcase_path": "backend/app/domains/users/router.py",
+      "git_blob": "f80b252f0c40f4f1ad0c044b3c93d0f7b3026ee8",
+      "source_sha256": "98f44cfe2fa04e87ed7189eba71a3497afe6dbc60e9cd93191f4568e71af3177",
+      "showcase_sha256": "f785d81f7958c69f31712531174f6dfe931689f6b4afba32a21b2419a0a073c7",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/users/schemas.py",
+      "showcase_path": "backend/app/domains/users/schemas.py",
+      "git_blob": "759d1e416dde09592b6949194903ba2003ae5482",
+      "source_sha256": "6689723513cfa830e92ce0df826910d234c70c6088790520a4edbb65fe8de416",
+      "showcase_sha256": "35cfcfdd55804590fe49354dda5e2de4d265b45a1d9a290d4c6d62ebe8bed133",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/users/service.py",
+      "showcase_path": "backend/app/domains/users/service.py",
+      "git_blob": "f0e12044e17281c74132f35df95fa87c72ff2618",
+      "source_sha256": "7cb0c2277fb1f3178deac8a6e6735fe91c32c39fc3c291ff4961b6255db82d4b",
+      "showcase_sha256": "a5bb980285043eb2e70c2f08a499db7a03d88fd97caa43187c07be99a411e6b0",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/domains/workspace/__init__.py",
+      "showcase_path": "backend/app/domains/workspace/__init__.py",
+      "git_blob": "a4875a28d87e86d6c14dd56739ecbd50d0d233ba",
+      "source_sha256": "fcecaf4ebfb2ad9406cb54d20dbd0ff2c88917e46dbd54f22490044d1385f10b",
+      "showcase_sha256": "fcecaf4ebfb2ad9406cb54d20dbd0ff2c88917e46dbd54f22490044d1385f10b",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/domains/workspace/models.py",
+      "showcase_path": "backend/app/domains/workspace/models.py",
+      "git_blob": "4f39281abf0a422d70ddb59ccb6d1f32cd71f546",
+      "source_sha256": "fe1263867c98d95834345a257b313d957bdeacfe7d09bfd6a307e832d97b1f33",
+      "showcase_sha256": "e474a40fe2d61787449ef326d5165727a6eda576a152cdea9d1b7058023ed856",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/geometry/__init__.py",
+      "showcase_path": "backend/app/geometry/__init__.py",
+      "git_blob": "1714a418a2d020a5345c66f1d64c2dacfdd23141",
+      "source_sha256": "2364f574df449395241d8ff93fc687b25af5aa271265204a0567f4e325f16195",
+      "showcase_sha256": "2364f574df449395241d8ff93fc687b25af5aa271265204a0567f4e325f16195",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/geometry/accessibility.py",
+      "showcase_path": "backend/app/geometry/accessibility.py",
+      "git_blob": "3b41d226ac070cdaaa0116e42e0ae686264ffd45",
+      "source_sha256": "08b83d73c547538baa537dccca1eb3bf54f01ad583250aee1cbc0cab33928e19",
+      "showcase_sha256": "01bfc9dbc10a16ab4860f47946b70f3173be339f61d0e996e07e1b216f112008",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/geometry/clearance.py",
+      "showcase_path": "backend/app/geometry/clearance.py",
+      "git_blob": "d1f84e825eb2f50c7d73a8553c5b03eaa2c31086",
+      "source_sha256": "9cd78f16e14a6a62c5a6e4970bc4b03030c4b3aa56ab8bcbd83f1a25e4d62053",
+      "showcase_sha256": "af44f7590f94a8c28fada2f14eaf93ddcc9a5f9b1ec0da5547f64cffe88637f5",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/geometry/motion.py",
+      "showcase_path": "backend/app/geometry/motion.py",
+      "git_blob": "05233771474d0e27b664de257d378881a69e3fb1",
+      "source_sha256": "36b58fbe576a74cf5b92e6f7ba4c5a632d6974a1a076e8e8efce4426d2aa3f61",
+      "showcase_sha256": "f021089d4d6cb0b85d01547fdc3ced083e73d5b86dea798e839e905c853703e1",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/geometry/shapes.py",
+      "showcase_path": "backend/app/geometry/shapes.py",
+      "git_blob": "631d79a08a4d370aa050f987508a38f39ee36f0f",
+      "source_sha256": "adcf3e1466a2c05fc88064bc522a992fde3543d1d5588243aeebeb1ed64b74c2",
+      "showcase_sha256": "c37da2c199f603f4dea3138ef51a54039cbd4a341c9d1952c7040c45cf9fca60",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/geometry/spatial_validation.py",
+      "showcase_path": "backend/app/geometry/spatial_validation.py",
+      "git_blob": "9d99bce73f7160b5f6ef609983a87947505dd989",
+      "source_sha256": "ecc060e8c76dfcdf3fc9c269fec0d060d0bfdbe176eb1f1cade773b07dabc745",
+      "showcase_sha256": "d163a2c7928341fc7f3ba3423dc5e316db4d97638d278dfa0f7cdf07ad1e8e26",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/geometry/wheelchair.py",
+      "showcase_path": "backend/app/geometry/wheelchair.py",
+      "git_blob": "feb4bb66d1c30b17add37132a3b56a89b5115b3f",
+      "source_sha256": "eb4e7e18815d1af6b89c16bd243c459b55bbd1bc94ed92f1c20ac606f4f1f5ad",
+      "showcase_sha256": "7fa99f1c72481d5d8184c93d566b509405fb3780f8e8add6e5789322b0db1847",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/schemas/__init__.py",
+      "showcase_path": "backend/app/schemas/__init__.py",
+      "git_blob": "8c16aa93385f6bd56a6905171a7b1bb6054de4fe",
+      "source_sha256": "7aa551919912e61ed6778603886ea7fcf1e2e2b8b50f017de55be4e8c235d22a",
+      "showcase_sha256": "7aa551919912e61ed6778603886ea7fcf1e2e2b8b50f017de55be4e8c235d22a",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/app/schemas/_geometry.py",
+      "showcase_path": "backend/app/schemas/_geometry.py",
+      "git_blob": "e659dfa8eb7d91cbdeefe3a43e7a7eccde4ceb04",
+      "source_sha256": "cb5fb2d42b49dd2daccc6a76471a3443a50495cd4b81283f63f0fdcdb74cf980",
+      "showcase_sha256": "1e6806988423551ccb7b9390ec7e977e9239648c971b001abddac23ed1711441",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/schemas/analysis.py",
+      "showcase_path": "backend/app/schemas/analysis.py",
+      "git_blob": "132906ad327ee831e5d438137f48c03ed6157657",
+      "source_sha256": "ad475710c5a09481d81178b176c23e1244dbe3cb49b0708f95b83e64617d42c5",
+      "showcase_sha256": "6568a1555ce38263c6d10df45a1c2810588300b03135092dcdf92ee50b447897",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/schemas/case.py",
+      "showcase_path": "backend/app/schemas/case.py",
+      "git_blob": "636a65a83ba1ad1ec5a1ab5a5f2b9b110115a7df",
+      "source_sha256": "5950b475cb8c75cd646d414e0689d82d16f39477b29288fed8cb5ca00ee2d0e3",
+      "showcase_sha256": "7db0a81498e87893958f9057b40c2027b729e6e87325d82ba9a2f8f590b48c88",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/schemas/common.py",
+      "showcase_path": "backend/app/schemas/common.py",
+      "git_blob": "e6e7ba80e55bed19403de88c15c97dda77d3e958",
+      "source_sha256": "52429a50ba2efa5a6fbc8b413f1d041744bbb922babdf0dbec16ade744382efa",
+      "showcase_sha256": "c32806d1b5667de6c8af2deb3173c110d00e51510d3c322040d33fa339daf411",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/schemas/floorplan.py",
+      "showcase_path": "backend/app/schemas/floorplan.py",
+      "git_blob": "a48f1ccaa3c76d1942decedb0e3bd4a21bc377c9",
+      "source_sha256": "2aed7e8eef8bdd43823dd01a505f99f700109b01a1017a2902f7f907afdf6a49",
+      "showcase_sha256": "ec10aa4efb17f0b44bb4356bd8db5a76ed31253764fa15486faf9335a93161ab",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/schemas/layout.py",
+      "showcase_path": "backend/app/schemas/layout.py",
+      "git_blob": "718ad5f6e323d0face7af13594d794fa4b8272b0",
+      "source_sha256": "d2def43a4293de86e5d8082a861c425f0d65555ea633b8e032f32c2ffefb5649",
+      "showcase_sha256": "3e4ff3a4c987e98b83f19deb6cd28530562ebeda6c896e7c93c3b88ef96cbd5d",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/schemas/optimization.py",
+      "showcase_path": "backend/app/schemas/optimization.py",
+      "git_blob": "5dbbfd9f5a26263d41f3a475631c4f7067faa834",
+      "source_sha256": "f9a9df103b86ea2cf89b2091211b75a3bdd619db9a75b8cbbeb4dc2298e0b304",
+      "showcase_sha256": "6db1f19d03d9577e261d10da592e003e3d8223fa8c75f77ce7e8613d5f5c31df",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/app/schemas/profile.py",
+      "showcase_path": "backend/app/schemas/profile.py",
+      "git_blob": "ebc24d9607d40127f1d5383cc6488677a2a6ac25",
+      "source_sha256": "029dd3bc2327e9a07c8d6c733a3ca5034b9be4188a4fe6289996fdb69c7b3567",
+      "showcase_sha256": "802182ae0ed600b9d9956034f10061db9411eff78a946672639acdb920ed2307",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/migrations/env.py",
+      "showcase_path": "backend/migrations/env.py",
+      "git_blob": "16376b1c4f92059ddcce98bbfe990f580b9454eb",
+      "source_sha256": "1f48561513b770f71a3d86d9b2881a230689e4e95b28ef31d2fa4da54c7d9071",
+      "showcase_sha256": "78690a447f9627e43011ae9462d711241a7fc63045258b6a7a71179ecd7c7b62",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/migrations/script.py.mako",
+      "showcase_path": "backend/migrations/script.py.mako",
+      "git_blob": "f1d81bc65c93104469f9a98c6c1d1799bf66b11c",
+      "source_sha256": "116d035db5d6b4abe2f7e00e60d547bf8396983c741d09af902b184ccc6e0a35",
+      "showcase_sha256": "116d035db5d6b4abe2f7e00e60d547bf8396983c741d09af902b184ccc6e0a35",
+      "change": "unchanged"
+    },
+    {
+      "source_path": "backend/migrations/versions/0001_create_accounts_sessions_and_housing.py",
+      "showcase_path": "backend/migrations/versions/0001_create_accounts_sessions_and_housing.py",
+      "git_blob": "e4e41ceb968ed8e8c38ea2418e7d48a0c5f9fdf0",
+      "source_sha256": "d3d796b46e5092a1096b3a9f9700d8e3df97c83da698f3d81a76d908e0ec2ad7",
+      "showcase_sha256": "4d092e5766f2805e0817d13dd049beea597616fc207e317c5f087ababa441ca3",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/migrations/versions/0002_signup_mobility_preferences.py",
+      "showcase_path": "backend/migrations/versions/0002_signup_mobility_preferences.py",
+      "git_blob": "b29875e587f96106ee1ea66e791ad00185372314",
+      "source_sha256": "7b50fb90090cb3d184a9dbe837dccef73f0995a7e2c9594f4e1471c4db0b9d62",
+      "showcase_sha256": "bf4d2da9cede6ee51e104466159b912db9ed5ec01c5ac49353ac5bdf8dd7aecc",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/migrations/versions/0003_housing_content.py",
+      "showcase_path": "backend/migrations/versions/0003_housing_content.py",
+      "git_blob": "dfc02ee92b9960d23e1b279f1b8b20740ba51b62",
+      "source_sha256": "48329047a6b6233df7f4954157f53584112fde8e6ec4639189f390abafada06e",
+      "showcase_sha256": "e37c13415d7ef65d6e02364bc45a035ea27ca6349f02531ec616e66902940c5e",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/migrations/versions/0004_personal_workspace.py",
+      "showcase_path": "backend/migrations/versions/0004_personal_workspace.py",
+      "git_blob": "5b289a4f6db60aca6b9bc3b1bc4b7a4b0c474b14",
+      "source_sha256": "aa175feea383bde2acc0bf33db6bc07c0ae32cfc0a26c1e89a7b9e1859a7d5c8",
+      "showcase_sha256": "d0adfe23b750bb3ce7f061050d5a0e08b9fbca17bfc7fdf1f7eb2999d731187d",
+      "change": "formatting_only_ast_equal"
+    },
+    {
+      "source_path": "backend/migrations/versions/0005_housing_activity.py",
+      "showcase_path": "backend/migrations/versions/0005_housing_activity.py",
+      "git_blob": "9b2ba8ae1635d88a89d27dcfd017810574499938",
+      "source_sha256": "8d4ad351b668be86904d863a29939ccb95298a27d5261f789bef24def7c79be3",
+      "showcase_sha256": "189c466a74ad9ac49054c1c1bc37553366b5f28b86f765f00a7ac73569826ee4",
+      "change": "formatting_only_ast_equal"
+    }
+  ],
+  "omitted_after_dependency_review": [
+    "backend/app/activity/api.py",
+    "backend/app/activity/demo_setup.py",
+    "backend/app/domains/workspace/dependencies.py",
+    "backend/app/domains/workspace/repository.py",
+    "backend/app/domains/workspace/router.py",
+    "backend/app/domains/workspace/schemas.py",
+    "backend/app/domains/workspace/service.py"
+  ],
+  "test_origins": [
+    {
+      "source": "backend/tests/test_unified_housing.py",
+      "showcase": "backend/tests/test_unified_housing.py",
+      "change": "fixture imports and formatting; assertions retained"
+    },
+    {
+      "source": "backend/tests/test_basic_api.py",
+      "showcase": "backend/tests/support/basic.py",
+      "change": "fixture/helper section only, moved root path"
+    },
+    {
+      "source": "backend/tests/test_activity_live.py",
+      "showcase": "backend/tests/support/live.py",
+      "change": "mock runtime fixture only"
+    }
+  ],
+  "new_files_are_current_preparation_not_original_achievements": true
+}

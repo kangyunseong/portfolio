@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-08",
+  "original_revision": "bdfbae148c151d57c5474c936d56e7fe5fb3bade",
+  "scope": "Current showcase verification; not original historical achievements",
+  "python": "3.12.14",
+  "postgresql": "17.11",
+  "fresh_requirements_only_environment": true,
+  "backend": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "test_conflict_rolls_back_real_request_session_without_manual_rollback",
+        "seconds": 0.942
+      },
+      {
+        "name": "test_two_concurrent_updates_have_one_winner",
+        "seconds": 0.32
+      },
+      {
+        "name": "test_paid_provider_is_blocked_before_network",
+        "seconds": 0.001
+      },
+      {
+        "name": "test_synthetic_fixture_uses_no_real_media",
+        "seconds": 0.008
+      },
+      {
+        "name": "test_legacy_paid_routes_are_not_exposed",
+        "seconds": 0.717
+      },
+      {
+        "name": "test_cross_client_bundle_files_private_access_and_atomic_conflict",
+        "seconds": 0.783
+      },
+      {
+        "name": "test_ai_saved_geometry_survives_memory_loss_and_edits_never_call_ai",
+        "seconds": 2.476
+      },
+      {
+        "name": "test_worker_commits_result_using_independent_database_session",
+        "seconds": 0.024
+      },
+      {
+        "name": "test_recommendations_use_public_server_catalog_and_unknowns_remain_unknown",
+        "seconds": 0.304
+      }
+    ]
+  },
+  "browser": {
+    "date": "2026-12-08",
+    "source": "new-showcase-browser-check",
+    "rotations": [
+      {
+        "rotation": "0°",
+        "status": 200
+      },
+      {
+        "rotation": "90°",
+        "status": 200
+      },
+      {
+        "rotation": "180°",
+        "status": 200
+      },
+      {
+        "rotation": "270°",
+        "status": 200
+      }
+    ],
+    "conflict": "응답 409 · 기존 제목 유지",
+    "javascript_errors": [],
+    "mobile_horizontal_overflow": false,
+    "external_requests_allowed": false
+  },
+  "not_run": [
+    "Docker Compose",
+    "GitHub Actions",
+    "real AI providers",
+    "production workload"
+  ]
+}

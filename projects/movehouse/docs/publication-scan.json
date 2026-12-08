@@ -1,0 +1,5 @@
+{
+  "checked_files": 124,
+  "findings": [],
+  "scope": "Known token/private-key patterns, unexpected runtime data and absolute user paths. Synthetic credentials in Compose/tests are intentional. No credential validity checks, no legal clearance."
+}

@@ -8,3 +8,21 @@
 !assets/*/
 !assets/*/*.png
 !assets/*/*.svg
+
+# Reviewed MoveHouse showcase
+!projects/movehouse/
+!projects/movehouse/**
+!downloads/
+!downloads/*.pdf
+
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.ruff_cache/
+**/.venv/
+**/.runtime/
+**/uploads/
+**/node_modules/
+**/.env
+**/*.sqlite*
+**/*.log

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MoveHouse · 백엔드 구현 시연</title>
+<link rel="stylesheet" href="/demo-assets/style.css">
+<main>
+<header><p class="eyebrow">MOVEHOUSE / BACKEND SHOWCASE</p><h1>같은 매물, 같은 공간에서.</h1><p>매물 자료를 서버에서 함께 읽고, 저장된 공간으로 가구 배치를 다시 계산한다.</p></header>
+<div class="notice">직접 제작한 합성 자료를 사용하는 채용용 시연이다. 실매물·실측·실제 AI 분석 결과가 아니며 외부 AI를 호출하지 않는다. 이 화면은 공개 사본을 위해 새로 만들었다.</div>
+<section class="grid"><div class="plan"><h2>합성 원룸 A</h2><p>500 × 600 cm · 주방과 이동식 책상</p><canvas id="plan" width="500" height="600" aria-label="합성 원룸과 책상 배치"></canvas></div>
+<div class="controls"><h2>저장 → 조회 → 재계산</h2><div class="actions"><button id="load">서버 자료 조회</button><button id="rotate" disabled>책상 90° 회전</button><button id="evaluate" disabled>저장 공간으로 재계산</button></div><dl><dt>현재 회전</dt><dd id="rotation">0°</dd><dt>분석 자료</dt><dd>직접 생성한 합성 공간</dd><dt>외부 AI 호출</dt><dd>0회 · 호출 차단</dd><dt>저장 버전</dt><dd id="revision">조회 전</dd></dl><p id="status" role="status">서버 자료를 조회하면 시연을 시작한다.</p><div id="results"></div><hr><h2>오래된 수정 요청은?</h2><p>이미 저장된 버전보다 오래된 revision으로 제목을 변경해 본다. 409 응답과 기존 제목 보존을 확인한다.</p><button id="conflict" disabled>수정 충돌 확인</button><p id="conflict-result" role="status"></p><a href="/docs">API 명세 보기 →</a></div></section>
+<section><h2>확인한 요청과 응답</h2><pre id="trace">아직 실행한 요청이 없다.</pre><p class="footnote">경로 계산 결과는 합성 치수와 계산 가정에 한정된다. 실제 주거 공간의 접근성을 보증하지 않는다.</p></section>
+</main><script src="/demo-assets/app.js" defer></script></html>
