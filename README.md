@@ -6,7 +6,7 @@ Python·FastAPI·SQLAlchemy를 중심으로 서비스 통합, 데이터 저장, 
 
 ## 제출 자료와 읽는 순서
 
-- **[5쪽 포트폴리오 PDF](downloads/KangYunseong_Backend_Portfolio.pdf)** — 프로젝트 목록, 대표 프로젝트의 구조·문제 해결, AI 활용과 검증.
+- **[5쪽 포트폴리오 PDF](downloads/KangYunseong_Backend_Portfolio.pdf)** — 1쪽 프로젝트 목록, 2~3쪽 MoveHouse, 4쪽 상담 챗봇, 5쪽 세모.
 - **[MoveHouse 상세 설명과 실행 코드](projects/movehouse/)** — 대표 백엔드 사례. 비공개 원본 접근 없이 핵심 코드와 테스트를 확인할 수 있다.
 - **[상담 챗봇 상세 설명](projects/01-capstone.md)** / **[세모 상세 설명](projects/02-semo.md)** — 보완 프로젝트의 구현과 검증.
 
@@ -30,17 +30,7 @@ Python·FastAPI·SQLAlchemy를 중심으로 서비스 통합, 데이터 저장, 
 
 *코드 확인을 위해 새로 구성한 합성 시연 화면이다. 원본 팀 UI·실매물·외부 AI 응답 화면이 아니다.*
 
-## 02. 세모 — 세종 축제·관광 지도 서비스
-
-**2025.07~2025.08 / 5인 팀 / 백엔드·데이터 수집 / 세종 DX 해커톤 대상(팀 수상)**
-
-여러 출처의 축제·장소·여행 코스를 수집하고 API·DB에 연결한다. 수집 결과의 의미와 저장·조회 경로를 나눠 확인하며, 코스 수집이 기존 장소 원본을 덮어쓰는 경로와 중복 관계 저장을 수정한다. ChatGPT의 수집·파싱·병합 초안은 필드 의미와 실제 저장 결과를 기준으로 검토한다.
-
-`Python` `FastAPI` `SQLAlchemy` `Selenium` `BeautifulSoup`
-
-[서비스 화면·문제 해결·기여 근거](projects/02-semo.md) · [팀 코드 저장소](https://github.com/finislesennuis/kuku)
-
-## 03. 상담 축어록 기반 sLLM 챗봇
+## 02. 상담 축어록 기반 sLLM 챗봇
 
 **2025.03~2025.12 / 3인 팀 / 팀장·챗봇 및 백엔드 통합**
 
@@ -51,6 +41,16 @@ Python·FastAPI·SQLAlchemy를 중심으로 서비스 통합, 데이터 저장, 
 [구조도·구현 이유·검증·담당 범위](projects/01-capstone.md) · [공개 응답 서비스 코드](https://github.com/kangyunseong/capdesign)
 
 **공개 범위:** 상담 저장소에는 응답 서비스 파일 1개가 공개돼 있다. 상세 문서의 인증·DB·학습 흐름 설명과 공개 코드의 범위를 구분하며, 전체 서비스 실행본으로 안내하지 않는다.
+
+## 03. 세모 — 세종 축제·관광 지도 서비스
+
+**2025.07~2025.08 / 5인 팀 / 백엔드·데이터 수집 / 세종 DX 해커톤 대상(팀 수상)**
+
+여러 출처의 축제·장소·여행 코스를 수집하고 API·DB에 연결한다. 수집 결과의 의미와 저장·조회 경로를 나눠 확인하며, 코스 수집이 기존 장소 원본을 덮어쓰는 경로와 중복 관계 저장을 수정한다. ChatGPT의 수집·파싱·병합 초안은 필드 의미와 실제 저장 결과를 기준으로 검토한다.
+
+`Python` `FastAPI` `SQLAlchemy` `Selenium` `BeautifulSoup`
+
+[서비스 화면·문제 해결·기여 근거](projects/02-semo.md) · [팀 코드 저장소](https://github.com/finislesennuis/kuku)
 
 ## 추가 연구 경험
 
