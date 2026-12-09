@@ -6,7 +6,7 @@
 
 - 기간: 2026.09~현재
 - 업무: 영상 AI 개발
-- PDF: [영상 처리 8쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=8), [모델 학습·평가 9쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=9), [음향 분석 10쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=10)
+- PDF: [영상 처리 2쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=2), [모델 학습·평가 3쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=3), [음향 분석 4쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=4)
 - 공개 범위: 제출용 포트폴리오의 업무 요약과 비교시험 결과. 회사 내부 소스·원본 영상·음향·라벨·상세 로그는 포함하지 않는다.
 
 ## 1. 영상 처리 파이프라인 최적화

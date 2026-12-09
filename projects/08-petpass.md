@@ -9,7 +9,7 @@
 | 활동·기간 | 블록체인 AI 해커톤 / 2026 |
 | 참여 범위 | 서비스 기획·설계, 팀 제안서 |
 | 설계 요소 | OpenDID, 디지털 증명 발급·제시·검증, 정보 분리 보관 |
-| PDF | [13쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=13) |
+| PDF | [8쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=8) |
 
 ## 해결하려던 문제
 

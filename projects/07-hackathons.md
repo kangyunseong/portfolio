@@ -2,7 +2,7 @@
 
 # 해커톤·공모전 — 현장 문제를 서비스 흐름으로 구체화
 
-[포트폴리오 PDF 12쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=12)
+[포트폴리오 PDF 9쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=9)
 
 ## SK하이닉스 AI 해커톤
 

@@ -10,7 +10,7 @@
 | 참여 범위 | 공동 설계·구현 프로젝트 참여. 아래 구조는 공동 산출물 기준이다. |
 | 기술 | MySQL 8.0, SQL, 프로시저, 조회 뷰 |
 | 산출물 | 스키마, 좌석 배정 프로시저, 인접 관계 조회 뷰, 가상 데이터 |
-| PDF | [6쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=6) |
+| PDF | [11쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=11) |
 
 ## 목적과 처리 흐름
 
