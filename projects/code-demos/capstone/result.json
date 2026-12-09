@@ -1,0 +1,31 @@
+{
+  "kind": "synthetic public-code reproduction",
+  "scope": "scenario state and fallback; no model inference, authentication or database test",
+  "cases": [
+    {
+      "case": "session_A_first",
+      "passed": true,
+      "output": "요즘 잠이 잘 오지 않아 많이 지치셨겠어요."
+    },
+    {
+      "case": "session_B_independent",
+      "passed": true,
+      "output": "요즘 잠이 잘 오지 않아 많이 지치셨겠어요."
+    },
+    {
+      "case": "session_A_next",
+      "passed": true,
+      "output": "혹시 잠을 방해하는 걱정이나 상황이 있었는지 여쭤봐도 될까요?"
+    },
+    {
+      "case": "reset_restarts_scenario",
+      "passed": true,
+      "output": "요즘 잠이 잘 오지 않아 많이 지치셨겠어요."
+    },
+    {
+      "case": "missing_model_fallback",
+      "passed": true,
+      "output": "안녕하세요. 합성 입력에 대해 이야기해보고 싶으시군요. 좀 더 자세히 말씀해 주실 수 있을까요?"
+    }
+  ]
+}

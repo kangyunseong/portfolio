@@ -15,6 +15,11 @@
 !downloads/
 !downloads/*.pdf
 
+# Reviewed public-source reproductions
+!projects/code-demos/
+!projects/code-demos/**
+!.gitattributes
+
 **/__pycache__/
 **/*.pyc
 **/.pytest_cache/

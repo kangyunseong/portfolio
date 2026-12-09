@@ -1,14 +1,79 @@
-# 강윤성 | 개발 프로젝트·실무 포트폴리오
+# 강윤성 | 개발 포트폴리오
 
-**서비스의 데이터 흐름을 연결하고, 실패한 요청 이후의 저장 상태까지 검증한다.**
+**서비스의 데이터 흐름을 연결하고, 실행 결과로 검증한다.**
 
-Python·FastAPI·SQLAlchemy 기반 서비스 개발과 데이터 저장·검증, 영상·이미지·음향 분석 경험을 정리했다. 프로젝트마다 목적, 담당 범위, 구현 방식과 검증 결과를 설명한다.
+Python·FastAPI 기반 백엔드 개발, 데이터 저장·검증, 컴퓨터비전과 AI 응용 경험을 정리했다.
 
-## 최신 포트폴리오
+[종합 포트폴리오 PDF · 13쪽](downloads/KangYunseong_Backend_Portfolio.pdf) · [공개 코드 재현 방법](projects/code-demos/README.md)
 
-**[개발 종합 포트폴리오 PDF · 13쪽](downloads/KangYunseong_Backend_Portfolio.pdf)**
+## 핵심 코드와 결과 바로 보기
 
-PDF와 아래 문서는 같은 프로젝트 구성을 따른다. 기존 PDF 링크를 계속 사용할 수 있도록 파일 경로를 유지하고 최신본으로 교체했다.
+| 프로젝트·역할 | 직접 볼 코드 | 결과·검증 |
+|---|---|---|
+| **MoveHouse** · 팀장, 접근성·배치 API와 서비스 통합 | [통합 저장 API](projects/movehouse/backend/app/domains/content/registration_router.py), [분석 저장·재계산](projects/movehouse/backend/app/domains/content/activity.py) | [실행 화면](projects/movehouse/docs/images/synthetic-demo-desktop.png), [9개 테스트와 실행 방법](projects/movehouse/docs/validation.md) |
+| **세모** · 백엔드·데이터 수집 | [코스 저장 함수](projects/code-demos/semo/src/course_storage_excerpt.py), [팀 ORM 모델](projects/code-demos/semo/src/models.py), [본인 수정 diff](https://github.com/finislesennuis/kuku/commit/392ac702996cb97938dc37618c268f0c47f755c0) | [팀 서비스 화면](projects/02-semo.md), [중복 처리·원본 보존 실행 결과](projects/code-demos/semo/README.md) |
+| **sLLM 상담 챗봇** · 팀장, 모델 개발·백엔드 통합 | [공개 응답 서비스](projects/code-demos/capstone/src/chat_service.py) | [세션 분리·초기화·fallback 5개 확인](projects/code-demos/capstone/README.md) |
+| **MOT 연구** · 키프레임·ID 연결·평가 | [ID 연결·복구](projects/code-demos/mot/src/associate_ids_stable.py), [마스크 입력 처리](projects/code-demos/mot/src/associate_ids.py) | [추적 결과 GIF](projects/code-demos/mot/association-demo.gif), [프레임별 결과와 실행 방법](projects/code-demos/mot/README.md) |
+
+코드는 기존 공개 구현을 기준으로 한다. 별도로 추가한 합성 예제와 실행 결과는 **포트폴리오용 재현 자료**이며, 당시 운영 성과·모델 정확도와 구분한다. 출처와 변경 여부는 [파일별 기록](projects/code-demos/source-manifest.json)에서 확인할 수 있다.
+
+## MoveHouse — 저장과 분석을 하나의 흐름으로
+
+**청년취업사관학교 해커톤 / 2026.10~2026.11 / 5인 팀**
+
+같은 매물의 기본정보·사진·도면·분석 결과를 서버 기준으로 연결했다. 오래된 수정은 충돌로 거부하고, 저장된 공간 분석은 가구 재계산에 재사용한다.
+
+![공개 사본의 합성 매물로 조회·재계산·충돌을 확인하는 실행 화면](projects/movehouse/docs/images/synthetic-demo-desktop.png)
+
+공개 준비 과정에서 만든 합성 시연 화면이다. [통합 저장 API](projects/movehouse/backend/app/domains/content/registration_router.py) → [저장 서비스](projects/movehouse/backend/app/domains/content/service.py) → [회귀 테스트](projects/movehouse/backend/tests/test_unified_housing.py) 순서로 읽으면 처리 흐름을 확인할 수 있다.
+
+[전체 구조·실행 방법](projects/movehouse/README.md) · [직접 담당한 코드와 팀 기반](projects/movehouse/docs/contributions.md)
+
+## 세모(세종에서 모하지) — 수집부터 DB 조회까지
+
+**세종DX 해커톤 대상 / 2025.07~2025.08 / 5인 팀**
+
+축제·장소·여행 코스를 수집해 API와 DB에 연결했다. 장소 원본과 코스 연결의 저장 책임을 나누고, 모델·스키마의 필드명을 맞춰 통합 오류를 수정했다.
+
+<p>
+  <img src="assets/semo/festival-map.png" width="230" alt="세모 팀 서비스 축제 지도">
+  <img src="assets/semo/festival-list.png" width="230" alt="세모 팀 서비스 축제 목록">
+  <img src="assets/semo/course-places.png" width="230" alt="세모 팀 서비스 코스·장소 탐색">
+</p>
+
+당시 발표자료의 팀 서비스 화면이다. 담당 범위는 수집·API·DB와 통합 디버깅이다. 공개 저장 함수를 가상 코스로 실행해 **중복 입력 3건에서 관계 2건 저장, 재실행 후 관계 2건 유지, 기존 장소 설명 보존**을 확인했다.
+
+[담당 코드·재현 결과](projects/code-demos/semo/README.md) · [당시 문제 해결과 기여 근거](projects/02-semo.md) · [팀 원본 저장소](https://github.com/finislesennuis/kuku)
+
+## sLLM 상담 챗봇 — 모델 응답을 대화 서비스로 연결
+
+**기업연계형 캡스톤디자인 프로젝트 / 2025.03~2025.12 / 3인 팀 팀장**
+
+상담 데이터 준비·LoRA 학습 및 추론 코드와 서비스 백엔드를 연결했다. 공개된 응답 서비스에서는 **세션별 시나리오 → 모델 호출 → fallback**의 분기를 확인할 수 있다.
+
+| 이번 공개 코드 재현 | 결과 |
+|---|---|
+| 서로 다른 세션의 시나리오 진행 | 각 세션이 독립적으로 시작·진행 |
+| 시나리오 초기화 | 첫 응답으로 복귀 |
+| 모델 파일이 없는 환경 | 원본 fallback 경로로 응답 |
+
+[응답 서비스 코드](projects/code-demos/capstone/src/chat_service.py) · [5개 확인의 입력·출력과 재현 방법](projects/code-demos/capstone/README.md) · [전체 담당 범위·구조](projects/01-capstone.md)
+
+공개 코드는 응답 서비스 범위이다. 위 예제는 전체 인증·DB·모델 학습 실행이나 상담 품질 검증을 대신하지 않는다.
+
+## MOT — 가림 이후의 ID 연결
+
+**컴퓨터비전 학부연구 / 키프레임 선택·ID 연결·정답 검수와 평가**
+
+객체가 겹친 동안은 그룹으로 다루고, 분리된 뒤에는 여러 관측의 경로를 비교하는 ID 연결을 연구했다.
+
+![기존 MOT 공개 코드가 합성 입력 12프레임에서 출력한 추적 상태](projects/code-demos/mot/association-demo.gif)
+
+기존 ID 연결 코드에 합성 프레임·마스크를 넣어 생성한 실제 출력이다. 원본 연구 영상이나 SAM3 추론 결과가 아니다. **12프레임 처리, 그룹 추적 2프레임, 복구 구간 갱신 5프레임**의 상태를 코드·이미지·JSON으로 확인할 수 있다.
+
+[ID 연결 코드](projects/code-demos/mot/src/associate_ids_stable.py) · [실행 방법·상태별 이미지·JSON](projects/code-demos/mot/README.md) · [실제 연구 평가와 해석](projects/03-mot.md) · [원본 저장소](https://github.com/kangyunseong/MOT-project)
+
+## 전체 경험과 PDF 위치
 
 | PDF | 프로젝트·업무 | 활동 구분 | 상세 자료 |
 |---|---|---|---|
@@ -23,60 +88,9 @@ PDF와 아래 문서는 같은 프로젝트 구성을 따른다. 기존 PDF 링�
 | 12 | MOT 다중 객체 추적 | 컴퓨터비전 학부연구 | [ID 연결·정답 검수·평가](projects/03-mot.md) |
 | 13 | 언더독 레볼루션 | 멋쟁이사자처럼 연합 동아리의 교내 활동 | [학습·팀 개발·멘토링](projects/09-underdog.md) |
 
-## 01. MoveHouse — 주거 접근성 분석 서비스
 
-**2026.10~2026.11 / 청년취업사관학교 해커톤 / 5인 팀 / 팀장, 접근성·배치 API 및 서버 통합**
+좌석배치 DB와 PetPass는 현재 공개 저장소에서 원본 코드를 확인할 수 없어 [DB 설계 설명](projects/04-seat-database.md)과 [PetPass 기획·설계](projects/08-petpass.md)로 안내한다. 실무 경험은 공개 가능한 업무·성과 설명으로 구성했다.
 
-휠체어 이용자가 방문 전에 도면과 접근성 자료를 검토하고, 가구 배치를 바꾸며 주거 후보를 비교하도록 한다. 로컬 통합 시연·본선 발표 단계이며 상용 운영 성과를 주장하지 않는다.
+## 공개 자료 범위
 
-| 해결한 문제 | 구현과 판단 | 확인할 자료 |
-|---|---|---|
-| 기기마다 다른 매물 자료 | 같은 매물 ID의 통합 저장·조회, 기존 소유권과 버전 검사 재사용 | [통합 저장 API](projects/movehouse/backend/app/domains/content/registration_router.py), [기여 범위](projects/movehouse/docs/contributions.md) |
-| 오래된 요청의 덮어쓰기와 부분 저장 | 행 잠금·revision 비교·DB 트랜잭션의 역할을 구분 | [저장 서비스](projects/movehouse/backend/app/domains/content/service.py), [추가 검증](projects/movehouse/backend/tests/test_showcase.py) |
-| 가구 변경 때 반복되는 도면 해석 | 분석 결과를 DB에 보관하고 저장 공간으로 재계산 | [분석 처리](projects/movehouse/backend/app/domains/content/activity.py), [회귀 테스트](projects/movehouse/backend/tests/test_unified_housing.py) |
-
-**검증 요약:** Python·PostgreSQL 환경에서 9개 테스트 통과. 동시 수정은 성공 200과 충돌 409 각 1건, 4방향 재계산 후 제공자 대역 호출은 최초 1회로 유지된다. 공개 준비 중 재현한 결과이며 실제 AI 비용·정확도 측정값은 아니다.
-
-[전체 아키텍처](projects/movehouse/docs/architecture.md) · [코드와 실행 방법](projects/movehouse/README.md) · [검증 조건·한계](projects/movehouse/docs/validation.md)
-
-![합성 자료를 사용하는 MoveHouse 검증 화면](projects/movehouse/docs/images/synthetic-demo-desktop.png)
-
-*코드 확인을 위해 새로 구성한 합성 시연 화면이다. 원본 팀 UI·실매물·외부 AI 응답 화면이 아니다.*
-
-## 02. 상담 축어록 기반 sLLM 챗봇
-
-**2025.03~2025.12 / 기업연계형 캡스톤디자인 프로젝트 / 3인 팀 / 팀장·모델 개발·백엔드 통합**
-
-상담 축어록을 학습 가능한 화자·발화 쌍으로 정리하고 Qwen2.5 기반 LoRA 학습·추론 코드와 서비스 백엔드를 연결했다. **인증 → 세션 소유권 확인 → 응답 생성 → 대화 저장**을 구성하고, 시나리오·모델·fallback 응답을 서비스 계층에서 다뤘다. 로컬 프로토타입의 서비스 연결 경험이다.
-
-`Python` `FastAPI` `SQLAlchemy` `JWT` `Transformers` `PEFT/LoRA`
-
-[구조도·구현 이유·검증·담당 범위](projects/01-capstone.md) · [공개 응답 서비스 코드](https://github.com/kangyunseong/capdesign)
-
-**공개 범위:** 상담 저장소에는 응답 서비스 파일 1개가 공개돼 있다. 상세 문서의 인증·DB·학습 흐름 설명과 공개 코드의 범위를 구분하며, 전체 서비스 실행본으로 안내하지 않는다.
-
-## 03. 세모(세종에서 모하지) — 축제·관광 정보 서비스
-
-**2025.07~2025.08 / 5인 팀 / 백엔드·데이터 수집 / 세종 DX 해커톤 대상(팀 수상)**
-
-여러 출처의 축제·장소·여행 코스를 수집하고 API·DB에 연결한다. 수집 결과의 의미와 저장·조회 경로를 나눠 확인하며, 코스 수집이 기존 장소 원본을 덮어쓰는 경로와 중복 관계 저장을 수정한다. ChatGPT의 수집·파싱·병합 초안은 필드 의미와 실제 저장 결과를 기준으로 검토한다.
-
-`Python` `FastAPI` `SQLAlchemy` `Selenium` `BeautifulSoup`
-
-[서비스 화면·문제 해결·기여 근거](projects/02-semo.md) · [팀 코드 저장소](https://github.com/finislesennuis/kuku)
-
-## 학내 프로젝트·연구
-
-- **[시험 좌석배치 DB](projects/04-seat-database.md)**: 수업 프로젝트에서 배정 제약과 감독자의 인접 관계 점검을 데이터 구조로 표현했다.
-- **[MOT 다중 객체 추적](projects/03-mot.md)**: 가림 이후 ID 연결을 연구하고, 269프레임의 정답을 검수해 검출과 ID 연결 지표를 나눠 평가했다.
-
-## 실무·서비스 기획·협업
-
-- **[영상·이미지·음향 분석 실무](projects/06-work-experience.md)**: 영상 처리 병목 개선, 이미지 모델 학습·평가 환경 구성, 음향 특징과 영상 행동의 대조 분석을 수행했다.
-- **[해커톤·공모전](projects/07-hackathons.md)**: SK하이닉스 AI 해커톤, AWS Glocal Living-Lab Hackathon, 미래모빌리티 공모전의 참여 경험을 정리했다.
-- **[PetPass](projects/08-petpass.md)**: 블록체인 AI 해커톤에서 반려동물 디지털 증명의 발급·제시·검증과 정보 보관 구조를 기획·설계했다.
-- **[언더독 레볼루션](projects/09-underdog.md)**: 멋쟁이사자처럼 연합 동아리의 교내 활동명이다. 동료 학습, 서비스 기획·개발 회의와 멘토링을 통해 협업했다.
-
-## 공개 범위
-
-MoveHouse는 필요한 코드만 추출한 채용용 사본이다. 상담 챗봇·세모·MOT는 상세 설명과 기존 공개 코드 링크를 제공한다. 추가 프로젝트는 설계·담당 업무·검증 내용을 설명하는 문서로 정리했다. 실제 키·DB·원본 상담 자료·회사 내부 데이터와 SK하이닉스 현장 과제 데이터는 포함하지 않는다. 팀 기반과 본인 변경은 각 문서의 담당 범위에서 구분한다.
+실제 키·DB·상담 원문·회사 내부 자료·SK하이닉스 현장 과제 데이터는 포함하지 않는다. 공개 코드의 본인 담당 범위와 팀 공동 기반을 구분하고, 재현 예제의 합성 입력과 실제 프로젝트 산출물을 각각 표시했다.

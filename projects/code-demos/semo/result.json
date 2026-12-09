@@ -1,0 +1,26 @@
+{
+  "kind": "synthetic public-code reproduction",
+  "scope": "real SQLAlchemy models and verbatim course storage function; fake browser, fake geocoding, in-memory SQLite; not a live crawl or concurrency test",
+  "input_places": [
+    "Park",
+    "Park",
+    "Museum"
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "courses": 1,
+      "course_places": 2,
+      "places": 1,
+      "original_description": "Original place description"
+    },
+    {
+      "run": 2,
+      "courses": 1,
+      "course_places": 2,
+      "places": 1,
+      "original_description": "Original place description"
+    }
+  ],
+  "festival_description_column": true
+}

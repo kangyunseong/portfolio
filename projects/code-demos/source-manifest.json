@@ -1,0 +1,32 @@
+[
+  {
+    "local": "capstone/src/chat_service.py",
+    "source": "https://github.com/kangyunseong/capdesign/blob/eb13c0e653237312c19b2666ca014b267d38919b/backend/app/services/chat_service.py",
+    "sha256": "7a75ae4c3bc1663b29d37380fb695bd4036e7a8816d82f6a19c0950a10a8fe0b",
+    "change": "none"
+  },
+  {
+    "local": "mot/src/associate_ids.py",
+    "source": "https://github.com/kangyunseong/MOT-project/blob/06833c4a4a65d295521724e146c0f209f3a07c87/utils/associate_ids.py",
+    "sha256": "5faafa73ee8ce98bf3c869c42723e1bf1ecbbac6abf4b48a4363a0ab9544bfaf",
+    "change": "none"
+  },
+  {
+    "local": "mot/src/associate_ids_stable.py",
+    "source": "https://github.com/kangyunseong/MOT-project/blob/06833c4a4a65d295521724e146c0f209f3a07c87/utils/associate_ids_stable.py",
+    "sha256": "7ae02c393fba10aa9f0a19ef41b39f9c4d23787bbdaef1434375bc32f1ba84d0",
+    "change": "none"
+  },
+  {
+    "local": "semo/src/models.py",
+    "source": "https://github.com/finislesennuis/kuku/blob/e3d8e7a1eeab4784a9897afd0be729b83e703201/backend/models.py",
+    "sha256": "2b8bfa2837adbcf058f98805badd8e304049d20678afe69604604551b9d6a130",
+    "change": "none"
+  },
+  {
+    "local": "semo/src/course_storage_excerpt.py",
+    "source": "https://github.com/finislesennuis/kuku/blob/e3d8e7a1eeab4784a9897afd0be729b83e703201/backend/course_crawler.py#L73-L157",
+    "sha256": "2761550222c53f8b31bf765e628b9c9df0f2437cddee869eec0fc06edc2cba6c",
+    "change": "function verbatim; module imports, configuration, credentials and network setup excluded"
+  }
+]

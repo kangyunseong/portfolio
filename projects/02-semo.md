@@ -9,6 +9,13 @@
 - **기술**: Python 3.11, FastAPI, SQLAlchemy, Requests, Selenium, BeautifulSoup, Kakao Local
 - **소스**: [finislesennuis/kuku](https://github.com/finislesennuis/kuku) — 최종 팀 저장소
 
+## 코드와 실행 결과 바로 보기
+
+[코스 저장 함수](code-demos/semo/src/course_storage_excerpt.py) · [팀 ORM 모델](code-demos/semo/src/models.py) · [재현 스크립트](code-demos/semo/demo.py) · [DB 조회 결과](code-demos/semo/README.md)
+
+공개된 저장 함수 본문으로 가상 장소의 중복 연결 방지·기존 설명 유지·재실행을 확인했다. 외부 사이트와 API는 호출하지 않는다. 아래 화면은 당시 팀 서비스, 재현 예제는 별도로 만든 합성 입력이다.
+
+
 ## 문제와 팀 서비스
 
 축제 정보가 여러 홈페이지에 흩어져 있어 일정과 장소를 다시 찾고, 축제 전후에 방문할 주변 장소도 별도로 검색해야 했습니다. 팀은 축제 정보와 여행 코스·장소를 함께 탐색하는 서비스를 구성했고, 저는 정보를 수집해 API와 DB로 연결하는 백엔드를 담당했습니다.
@@ -45,7 +52,7 @@ FastAPI의 입력·응답 스키마와 SQLAlchemy 모델을 연결하고, 축제
 
 **확인된 결과:** [수정 커밋 392ac70](https://github.com/finislesennuis/kuku/commit/392ac702996cb97938dc37618c268f0c47f755c0)과 최종 [backend/course_crawler.py](https://github.com/finislesennuis/kuku/blob/e3d8e7a1eeab4784a9897afd0be729b83e703201/backend/course_crawler.py#L73-L157)에서 변경을 대조할 수 있습니다. 이 중복 확인은 애플리케이션 조회 조건이므로 동시 요청까지 막는 DB 고유 제약과는 구분합니다.
 
-## 결과와 남은 과제
+## 결과와 공개 범위
 
 팀 서비스에서 사용할 **수집 → 저장 → 조회** 경로를 연결했고, 필드명과 관계 저장에서 발생한 통합 문제를 수정했습니다. 위 두 사례는 본인 역할 설명뿐 아니라 `kangyunseong` 계정 명의의 실제 diff로 확인되는 변경입니다. 전체 팀 백엔드나 화면을 단독 개발했다는 의미는 아닙니다.
 

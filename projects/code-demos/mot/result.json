@@ -1,0 +1,412 @@
+{
+  "kind": "synthetic public-code reproduction",
+  "scope": "original ID-association code; generated rectangles, masks and hand-authored states; not SAM3 inference or research accuracy measurement",
+  "validation": {
+    "stable_version": "v6",
+    "input_keyframes": 12,
+    "group_track_frames": 2,
+    "group_track_by_mask_count_1": 2,
+    "group_track_by_high_iou": 0,
+    "group_track_by_state_only": 0,
+    "locked_sam_update_frames": 3,
+    "normal_update_frames": 2,
+    "recovery_locked_update_frames": 5,
+    "hold_last_reliable_frames": 0,
+    "group_hold_frames": 0,
+    "interaction_segments_count": 1,
+    "recovery_windows_count": 1,
+    "actual_swap_frames": 0,
+    "swap_blocked_by_recovery_window": 5,
+    "swap_blocked_by_uncertainty": 1,
+    "post_overlap_id_switch_suspect_frames": 0,
+    "long_hold_static_frames": 0,
+    "individual_visible_frames": 10,
+    "group_visible_frames": 2,
+    "bbox_out_of_frame_frames": 0,
+    "associated_overlay_frames": 12
+  },
+  "frames": [
+    {
+      "keyframe_index": 1,
+      "frame_idx": 1,
+      "update_mode": "NORMAL_SAM_UPDATE",
+      "visible_id_boxes": true,
+      "group_bbox": null,
+      "internal_id_mapping_locked": true,
+      "occlusion_state": "individual",
+      "tracks": [
+        {
+          "track_id": 1,
+          "bbox_xyxy": [
+            180,
+            125,
+            198,
+            245
+          ],
+          "source": "sam_mask"
+        },
+        {
+          "track_id": 2,
+          "bbox_xyxy": [
+            440,
+            125,
+            458,
+            245
+          ],
+          "source": "sam_mask"
+        }
+      ]
+    },
+    {
+      "keyframe_index": 2,
+      "frame_idx": 2,
+      "update_mode": "LOCKED_SAM_UPDATE",
+      "visible_id_boxes": true,
+      "group_bbox": null,
+      "internal_id_mapping_locked": true,
+      "occlusion_state": "individual",
+      "tracks": [
+        {
+          "track_id": 1,
+          "bbox_xyxy": [
+            230,
+            125,
+            248,
+            245
+          ],
+          "source": "sam_mask"
+        },
+        {
+          "track_id": 2,
+          "bbox_xyxy": [
+            390,
+            125,
+            408,
+            245
+          ],
+          "source": "sam_mask"
+        }
+      ]
+    },
+    {
+      "keyframe_index": 3,
+      "frame_idx": 3,
+      "update_mode": "LOCKED_SAM_UPDATE",
+      "visible_id_boxes": true,
+      "group_bbox": null,
+      "internal_id_mapping_locked": true,
+      "occlusion_state": "individual",
+      "tracks": [
+        {
+          "track_id": 1,
+          "bbox_xyxy": [
+            285,
+            125,
+            303,
+            245
+          ],
+          "source": "sam_mask"
+        },
+        {
+          "track_id": 2,
+          "bbox_xyxy": [
+            325,
+            125,
+            343,
+            245
+          ],
+          "source": "sam_mask"
+        }
+      ]
+    },
+    {
+      "keyframe_index": 4,
+      "frame_idx": 4,
+      "update_mode": "GROUP_TRACK",
+      "visible_id_boxes": false,
+      "group_bbox": [
+        295,
+        125,
+        333,
+        245
+      ],
+      "internal_id_mapping_locked": true,
+      "occlusion_state": "group",
+      "tracks": [
+        {
+          "track_id": 1,
+          "bbox_xyxy": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "hidden_in_group"
+        },
+        {
+          "track_id": 2,
+          "bbox_xyxy": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "hidden_in_group"
+        }
+      ]
+    },
+    {
+      "keyframe_index": 5,
+      "frame_idx": 5,
+      "update_mode": "GROUP_TRACK",
+      "visible_id_boxes": false,
+      "group_bbox": [
+        295,
+        125,
+        333,
+        245
+      ],
+      "internal_id_mapping_locked": true,
+      "occlusion_state": "group",
+      "tracks": [
+        {
+          "track_id": 1,
+          "bbox_xyxy": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "hidden_in_group"
+        },
+        {
+          "track_id": 2,
+          "bbox_xyxy": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "hidden_in_group"
+        }
+      ]
+    },
+    {
+      "keyframe_index": 6,
+      "frame_idx": 6,
+      "update_mode": "LOCKED_SAM_UPDATE",
+      "visible_id_boxes": true,
+      "group_bbox": null,
+      "internal_id_mapping_locked": true,
+      "occlusion_state": "individual",
+      "tracks": [
+        {
+          "track_id": 1,
+          "bbox_xyxy": [
+            285,
+            125,
+            303,
+            245
+          ],
+          "source": "sam_mask"
+        },
+        {
+          "track_id": 2,
+          "bbox_xyxy": [
+            325,
+            125,
+            343,
+            245
+          ],
+          "source": "sam_mask"
+        }
+      ]
+    },
+    {
+      "keyframe_index": 7,
+      "frame_idx": 7,
+      "update_mode": "RECOVERY_LOCKED_UPDATE",
+      "visible_id_boxes": true,
+      "group_bbox": null,
+      "internal_id_mapping_locked": true,
+      "occlusion_state": "individual",
+      "tracks": [
+        {
+          "track_id": 1,
+          "bbox_xyxy": [
+            260,
+            125,
+            278,
+            245
+          ],
+          "source": "sam_mask"
+        },
+        {
+          "track_id": 2,
+          "bbox_xyxy": [
+            350,
+            125,
+            368,
+            245
+          ],
+          "source": "sam_mask"
+        }
+      ]
+    },
+    {
+      "keyframe_index": 8,
+      "frame_idx": 8,
+      "update_mode": "RECOVERY_LOCKED_UPDATE",
+      "visible_id_boxes": true,
+      "group_bbox": null,
+      "internal_id_mapping_locked": true,
+      "occlusion_state": "individual",
+      "tracks": [
+        {
+          "track_id": 1,
+          "bbox_xyxy": [
+            235,
+            125,
+            253,
+            245
+          ],
+          "source": "sam_mask"
+        },
+        {
+          "track_id": 2,
+          "bbox_xyxy": [
+            375,
+            125,
+            393,
+            245
+          ],
+          "source": "sam_mask"
+        }
+      ]
+    },
+    {
+      "keyframe_index": 9,
+      "frame_idx": 9,
+      "update_mode": "RECOVERY_LOCKED_UPDATE",
+      "visible_id_boxes": true,
+      "group_bbox": null,
+      "internal_id_mapping_locked": true,
+      "occlusion_state": "individual",
+      "tracks": [
+        {
+          "track_id": 1,
+          "bbox_xyxy": [
+            210,
+            125,
+            228,
+            245
+          ],
+          "source": "sam_mask"
+        },
+        {
+          "track_id": 2,
+          "bbox_xyxy": [
+            400,
+            125,
+            418,
+            245
+          ],
+          "source": "sam_mask"
+        }
+      ]
+    },
+    {
+      "keyframe_index": 10,
+      "frame_idx": 10,
+      "update_mode": "RECOVERY_LOCKED_UPDATE",
+      "visible_id_boxes": true,
+      "group_bbox": null,
+      "internal_id_mapping_locked": true,
+      "occlusion_state": "individual",
+      "tracks": [
+        {
+          "track_id": 1,
+          "bbox_xyxy": [
+            190,
+            125,
+            208,
+            245
+          ],
+          "source": "sam_mask"
+        },
+        {
+          "track_id": 2,
+          "bbox_xyxy": [
+            420,
+            125,
+            438,
+            245
+          ],
+          "source": "sam_mask"
+        }
+      ]
+    },
+    {
+      "keyframe_index": 11,
+      "frame_idx": 11,
+      "update_mode": "RECOVERY_LOCKED_UPDATE",
+      "visible_id_boxes": true,
+      "group_bbox": null,
+      "internal_id_mapping_locked": true,
+      "occlusion_state": "individual",
+      "tracks": [
+        {
+          "track_id": 1,
+          "bbox_xyxy": [
+            180,
+            125,
+            198,
+            245
+          ],
+          "source": "sam_mask"
+        },
+        {
+          "track_id": 2,
+          "bbox_xyxy": [
+            430,
+            125,
+            448,
+            245
+          ],
+          "source": "sam_mask"
+        }
+      ]
+    },
+    {
+      "keyframe_index": 12,
+      "frame_idx": 12,
+      "update_mode": "NORMAL_SAM_UPDATE",
+      "visible_id_boxes": true,
+      "group_bbox": null,
+      "internal_id_mapping_locked": true,
+      "occlusion_state": "individual",
+      "tracks": [
+        {
+          "track_id": 1,
+          "bbox_xyxy": [
+            170,
+            125,
+            188,
+            245
+          ],
+          "source": "sam_mask"
+        },
+        {
+          "track_id": 2,
+          "bbox_xyxy": [
+            440,
+            125,
+            458,
+            245
+          ],
+          "source": "sam_mask"
+        }
+      ]
+    }
+  ]
+}
