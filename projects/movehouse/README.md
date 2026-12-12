@@ -9,7 +9,7 @@
 | 항목 | 내용 |
 |---|---|
 | 원본 개발 | 2026.10~2026.11 · 5인 팀 · 청년취업사관학교 해커톤 |
-| 담당 | 강윤성 · 접근성/배치 관련 API 및 서비스 통합, 서버 분석 결과 연결, 관련 테스트 |
+| 담당 | 강윤성 · 팀장, 서비스 기획, 백엔드 전체 구현, 서비스 통합 및 검증 |
 | 주요 기술 | Python, FastAPI, SQLAlchemy, PostgreSQL, Alembic, Shapely, OpenCV, pytest |
 | 원본 화면 | React·TypeScript. 핵심 API 연결 코드는 [reference](reference/README.md)에 보관한다. |
 | 사용·운영 | 팀 프로젝트 시연·개발 검증. 실제 사용자 수나 상용 운영 성과는 기재하지 않는다. |
@@ -20,7 +20,7 @@
 ## 먼저 볼 자료
 
 1. [아키텍처와 처리 흐름](docs/architecture.md): 어떤 문제를 어떤 저장 구조로 해결하는가.
-2. [본인 기여와 팀 기반](docs/contributions.md): 직접 연결한 부분과 재사용한 기반을 구분한다.
+2. [담당 범위와 코드 근거](docs/contributions.md): 백엔드 구현 전반의 담당 범위와 공개 코드의 제출 이력을 확인한다.
 3. [통합 저장 API](backend/app/domains/content/registration_router.py) → [저장 서비스](backend/app/domains/content/service.py) → [회귀 테스트](backend/tests/test_unified_housing.py).
 4. [분석 결과 저장·재사용](backend/app/domains/content/activity.py)과 [검증 결과](docs/validation.md).
 
@@ -32,7 +32,7 @@
 
 기본 매물은 서버에 있지만 사진·접근성·일부 분석 자료는 브라우저 또는 별도 로컬 저장소에 남는 구조에서는, 같은 매물을 다른 기기에서 열어도 같은 자료를 보기 어렵다. 매물 ID를 기준으로 기본정보·부가정보·첨부·현재 분석을 함께 조회하는 API를 연결한다.
 
-기본정보와 부가정보는 같은 DB 트랜잭션으로 저장한다. 기존 팀 저장 계층의 소유권·revision·첨부 참조 검사를 재사용하여 타인 수정과 오래된 버전의 덮어쓰기를 거부한다. 첨부 업로드는 통합 저장에 앞선 별도 단계이다.
+기본정보와 부가정보는 같은 DB 트랜잭션으로 저장한다. 저장 계층의 소유권·revision·첨부 참조 검사를 통합 저장에서도 적용하여 타인 수정과 오래된 버전의 덮어쓰기를 거부한다. 첨부 업로드는 통합 저장에 앞선 별도 단계이다.
 
 ### 도면 해석과 가구 재계산을 분리한다
 
