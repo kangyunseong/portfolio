@@ -1,104 +1,80 @@
-# 강윤성 | IT 서비스 기획·개발 포트폴리오
+# 강윤성 · 백엔드 개발과 영상 AI
 
-**사용 흐름을 구체화하고, 구현과 검증으로 연결한다.**
+[**개발 포트폴리오 PDF 보기 · 13쪽**](downloads/KangYunseong_Backend_Portfolio.pdf)　 [PDF 다운로드](https://raw.githubusercontent.com/kangyunseong/portfolio/main/downloads/KangYunseong_Backend_Portfolio.pdf)　 [공개 코드 실행 방법](projects/code-demos/README.md)
 
-사용자의 필요를 서비스 흐름으로 구체화한 기획 경험, 백엔드 전체 구현과 서비스 통합, 데이터·AI 실무의 개선·검증 경험을 정리했다.
+웹 서비스의 백엔드를 개발하고 농장 CCTV의 차량 인식 시스템을 개선했다. 차량 추적 속도를 높인 뒤에는 같은 영상을 다시 돌려 출입 기록이 달라지지 않았는지 살폈다. 매물 관리 서비스를 만들 때도 두 화면에서 같은 매물을 수정해 보고, DB에 어느 쪽의 정보가 남는지 확인했다.
 
-[IT 서비스 기획·개발 포트폴리오 PDF · 13쪽](downloads/KangYunseong_Backend_Portfolio.pdf) · [공개 코드 재현 방법](projects/code-demos/README.md)
+**경력**　㈜인포벨리코리아 세종연구소 연구원 · 2026.09 ~ 재직 중<br>
+**학력·자격**　고려대학교 세종캠퍼스 컴퓨터소프트웨어학과 졸업 · SQL 개발자(SQLD)<br>
+**주요 기술**　Python · FastAPI · SQLAlchemy · PostgreSQL · MySQL · PyTorch · OpenCV · Docker · Linux · Git
 
-## 먼저 볼 경험
+## 프로젝트
 
-| 관점 | 경험과 역할 | 자료 |
-|---|---|---|
-| 문제를 서비스로 구체화 | 미래모빌리티: 현장 문제·기술 조사, 호출·이동·수거 흐름 정리, 제안서·발표 | [기획 과정](projects/07-hackathons.md), [PDF 2쪽](downloads/KangYunseong_Backend_Portfolio.pdf#page=2) |
-| 기획을 구현과 통합으로 연결 | MoveHouse: 팀장·서비스 기획·백엔드 전체 구현, 같은 매물의 자료와 분석 결과 연결 | [프로젝트 구조](projects/movehouse/README.md), [PDF 3~4쪽](downloads/KangYunseong_Backend_Portfolio.pdf#page=3) |
-| 개선 효과를 근거로 확인 | 영상 처리 실무: 병목 분리, 변경 전후 비교, 출력·저장 결과 검증 | [공개 가능한 실무 설명](projects/06-work-experience.md), [PDF 8쪽](downloads/KangYunseong_Backend_Portfolio.pdf#page=8) |
+| PDF | 프로젝트와 맡은 일 | 코드와 결과 |
+|:--:|---|---|
+| 02–03 | [스마트팜 방역](projects/06-work-experience.md#차량-인식과-탑승자-하차-감지) · 차량 추적 최적화, 번호판 모델 교체와 하차 기록 검증 | [지연 시간 비교](assets/figures/vehicle-latency.png) · [하차 장면 재구성](assets/figures/vehicle-tracks.png) |
+| 04 | [산란계 행동과 음향](projects/06-work-experience.md#산란계-행동과-음향-분석) · 영상과 녹음 대조, 관찰 기준 설계 | [녹음 시차 보정](assets/figures/audio-alignment.png) |
+| 05–06 | [MoveHouse](projects/movehouse/README.md) · 휠체어 이용자 주거 탐색 서비스 기획, 팀장, 백엔드 전체 구현과 통합 | [저장 API](projects/movehouse/backend/app/domains/content/registration_router.py) · [실행 화면](projects/movehouse/docs/images/synthetic-demo-desktop.png) · [테스트](projects/movehouse/docs/validation.md) |
+| 07 | [심리상담 챗봇](projects/01-capstone.md) · 기업연계형 캡스톤디자인 팀장, 모델 개발과 백엔드 전체 구현 | [응답 코드](projects/code-demos/capstone/src/chat_service.py) · [대화 분리 테스트](projects/code-demos/capstone/README.md) |
+| 08 | [세모](projects/02-semo.md) · 세종DX 해커톤, 축제·여행 코스 데이터 수집과 API 개발 | [저장 함수](projects/code-demos/semo/src/course_storage_excerpt.py) · [재수집 결과](projects/code-demos/semo/README.md) |
+| 09 | [다중 객체 추적 연구](projects/03-mot.md) · 주요 프레임 선별, ID 연결과 정답 검수 | [추적 코드](projects/code-demos/mot/src/associate_ids_stable.py) · [실행 영상](projects/code-demos/mot/association-demo.gif) |
+| 10 | [시험 좌석 배정](projects/04-seat-database.md) · 데이터베이스 수업 개인 프로젝트 | [중복 배정 방지와 인접 좌석 조회](projects/04-seat-database.md#배정과-조회) |
+| 11 | [PetPASS](projects/08-petpass.md) · 블록체인 AI 해커톤, 반려동물 등록·건강 증명 서비스 설계 | [증명서 발급과 제출 절차](projects/08-petpass.md#보호자가-제출할-항목을-고르는-과정) |
+| 12 | [서비스 기획](projects/07-hackathons.md) · 은둔 청년의 활동 지원, 호출형 쓰레기 수거 | [제안서와 발표에서 맡은 일](projects/07-hackathons.md) |
+| 13 | [SK하이닉스 AI 해커톤](projects/07-hackathons.md#sk하이닉스-ai-해커톤) · [언더독 레볼루션](projects/09-underdog.md) | AI 에이전트 개발 · 웹 서비스 팀 활동 |
 
-## 핵심 코드와 결과 바로 보기
+## 농장 CCTV의 차량 검출·추적 시간 단축
 
-| 프로젝트·역할 | 직접 볼 코드 | 결과·검증 |
-|---|---|---|
-| **MoveHouse** · 팀장, 백엔드 전체 구현·서비스 통합 | [통합 저장 API](projects/movehouse/backend/app/domains/content/registration_router.py), [분석 저장·재계산](projects/movehouse/backend/app/domains/content/activity.py) | [실행 화면](projects/movehouse/docs/images/synthetic-demo-desktop.png), [9개 테스트와 실행 방법](projects/movehouse/docs/validation.md) |
-| **세모** · 백엔드·데이터 수집 | [코스 저장 함수](projects/code-demos/semo/src/course_storage_excerpt.py), [팀 ORM 모델](projects/code-demos/semo/src/models.py), [본인 수정 diff](https://github.com/finislesennuis/kuku/commit/392ac702996cb97938dc37618c268f0c47f755c0) | [팀 서비스 화면](projects/02-semo.md), [중복 처리·원본 보존 실행 결과](projects/code-demos/semo/README.md) |
-| **sLLM 상담 챗봇** · 팀장, 모델 개발·백엔드 통합 | [공개 응답 서비스](projects/code-demos/capstone/src/chat_service.py) | [세션 분리·초기화·fallback 5개 확인](projects/code-demos/capstone/README.md) |
-| **MOT 연구** · 키프레임·ID 연결·평가 | [ID 연결·복구](projects/code-demos/mot/src/associate_ids_stable.py), [마스크 입력 처리](projects/code-demos/mot/src/associate_ids.py) | [추적 결과 GIF](projects/code-demos/mot/association-demo.gif), [프레임별 결과와 실행 방법](projects/code-demos/mot/README.md) |
+농장 CCTV 영상을 여러 채널에서 동시에 처리하면 출입 기록이 늦어졌다. 새 프레임이 도착할 때까지 반복해서 확인하던 부분을 고치고 중복 복사를 줄였다. 최적화 후에는 번호판 인식 요청 횟수가 달라진 원인까지 추적해 앞선 결과를 반영한 뒤 다음 요청을 보내도록 조정했다.
 
-코드는 기존 공개 구현을 기준으로 한다. 별도로 추가한 합성 예제와 실행 결과는 **포트폴리오용 재현 자료**이며, 당시 운영 성과·모델 정확도와 구분한다. 출처와 변경 여부는 [파일별 기록](projects/code-demos/source-manifest.json)에서 확인할 수 있다.
+![동일 FHD 영상 3채널, 채널당 6fps에서 입력부터 차량 검출·추적까지 평균 지연이 754.87ms에서 118.39ms로 감소](assets/figures/vehicle-latency.png)
 
-## MoveHouse — 저장과 분석을 하나의 흐름으로
+실시간 처리 기준을 충족한 채널은 1개에서 최대 5개로 늘었다. 프레임 복사만 줄인 별도 시험에서는 영상 100개 모두 추적 결과와 이벤트 기록이 변경 전과 일치했다. [실험 조건과 하차 기록 검증 과정](projects/06-work-experience.md)
 
-**팀 프로젝트·청년취업사관학교 해커톤 / 2026.10~2026.11 / 팀장·백엔드 전체 구현**
+## 공개 코드로 확인할 수 있는 결과
 
-같은 매물의 기본정보·사진·도면·분석 결과를 서버 기준으로 연결했다. 오래된 수정은 충돌로 거부하고, 저장된 공간 분석은 가구 재계산에 재사용한다.
+### MoveHouse · 가구 배치에 따른 휠체어 이동 경로
 
-![공개 사본의 합성 매물로 조회·재계산·충돌을 확인하는 실행 화면](projects/movehouse/docs/images/synthetic-demo-desktop.png)
+가상 원룸에서 책상을 왼쪽으로 1m 옮기자 현관에서 주방까지 계산한 경로가 4.75m에서 4.30m로 바뀌었다. 벽과 출입구가 그대로인 만큼 저장한 도면 분석을 다시 사용하고 가구 위치에 따라 경로만 계산하도록 만들었다.
 
-공개 준비 과정에서 만든 합성 시연 화면이다. [통합 저장 API](projects/movehouse/backend/app/domains/content/registration_router.py) → [저장 서비스](projects/movehouse/backend/app/domains/content/service.py) → [회귀 테스트](projects/movehouse/backend/tests/test_unified_housing.py) 순서로 읽으면 처리 흐름을 확인할 수 있다.
+![가상 원룸에서 같은 휠체어와 두 가지 책상 배치로 계산한 경로](assets/figures/wheelchair-paths.png)
 
-[전체 구조·실행 방법](projects/movehouse/README.md) · [담당 범위와 코드 근거](projects/movehouse/docs/contributions.md)
+[도면 분석 재사용 코드](projects/movehouse/backend/app/domains/content/activity.py) · [매물 수정 충돌 테스트](projects/movehouse/backend/tests/test_unified_housing.py) · [실행 방법](projects/movehouse/README.md)
 
-## 세모(세종에서 모하지) — 수집부터 DB 조회까지
+### 심리상담 챗봇 · 대화별 진행 단계 관리
 
-**세종DX 해커톤 대상 / 2025.07~2025.08 / 5인 팀**
+같은 수면 고민을 두 대화에 입력하고 한쪽에서만 대화를 이어 갔다. 대화마다 진행 단계를 따로 관리해 A에서 다음 질문을 받아도 B는 첫 안내부터 시작한다. 아래 그림은 공개 코드에 가상 입력을 넣어 시나리오 분기를 검증한 결과다.
 
-축제·장소·여행 코스를 수집해 API와 DB에 연결했다. 장소 원본과 코스 연결의 저장 책임을 나누고, 모델·스키마의 필드명을 맞춰 통합 오류를 수정했다.
+![두 대화의 시작·진행·초기화를 검증한 기록](assets/figures/session-flow.png)
+
+[계정별 기록 관리](projects/01-capstone.md) · [응답 서비스](projects/code-demos/capstone/src/chat_service.py) · [검증 결과 5건](projects/code-demos/capstone/README.md)
+
+### 세모 · 축제 검색과 여행 코스
+
+축제 정보를 다시 수집할 때 기존 장소 설명을 보존하고 코스에 같은 장소가 중복 등록되지 않도록 저장 과정을 수정했다. 아래는 팀에서 발표한 화면이다. 데이터 수집, 저장과 조회 API, 연동 오류 수정을 맡았다.
 
 <p>
-  <img src="assets/semo/festival-map.png" width="230" alt="세모 팀 서비스 축제 지도">
-  <img src="assets/semo/festival-list.png" width="230" alt="세모 팀 서비스 축제 목록">
-  <img src="assets/semo/course-places.png" width="230" alt="세모 팀 서비스 코스·장소 탐색">
+  <img src="assets/semo/festival-map.png" width="210" alt="축제 지도">
+  <img src="assets/semo/festival-list.png" width="210" alt="축제 목록">
+  <img src="assets/semo/course-places.png" width="210" alt="여행 코스에 연결된 장소">
 </p>
 
-당시 발표자료의 팀 서비스 화면이다. 담당 범위는 수집·API·DB와 통합 디버깅이다. 공개 저장 함수를 가상 코스로 실행해 **중복 입력 3건에서 관계 2건 저장, 재실행 후 관계 2건 유지, 기존 장소 설명 보존**을 확인했다.
+[수정한 코드와 커밋](projects/02-semo.md) · [같은 코스를 두 번 수집한 결과](projects/code-demos/semo/README.md)
 
-[담당 코드·재현 결과](projects/code-demos/semo/README.md) · [당시 문제 해결과 기여 근거](projects/02-semo.md) · [팀 원본 저장소](https://github.com/finislesennuis/kuku)
+### 다중 객체 추적 · 두 펜이 겹치는 순간
 
-## sLLM 상담 챗봇 — 모델 응답을 대화 서비스로 연결
+두 펜을 하나의 그룹으로 추적하다가 다시 떨어지면 분리 직후의 경로를 비교해 번호를 연결했다. 아래 영상은 가상 입력 12프레임에 공개 코드를 실행한 결과다.
 
-**기업연계형 캡스톤디자인 프로젝트 / 2025.03~2025.12 / 3인 팀 팀장**
+![두 펜이 겹쳤다가 분리되는 추적 예제](projects/code-demos/mot/association-demo.gif)
 
-상담 데이터 준비·LoRA 학습 및 추론 코드와 서비스 백엔드를 연결했다. 공개된 응답 서비스에서는 **세션별 시나리오 → 모델 호출 → fallback**의 분기를 확인할 수 있다.
+[실제 연구 영상 269프레임 평가](projects/03-mot.md) · [예제 실행과 프레임별 출력](projects/code-demos/mot/README.md)
 
-| 이번 공개 코드 재현 | 결과 |
-|---|---|
-| 서로 다른 세션의 시나리오 진행 | 각 세션이 독립적으로 시작·진행 |
-| 시나리오 초기화 | 첫 응답으로 복귀 |
-| 모델 파일이 없는 환경 | 원본 fallback 경로로 응답 |
+## 수상
 
-[응답 서비스 코드](projects/code-demos/capstone/src/chat_service.py) · [5개 확인의 입력·출력과 재현 방법](projects/code-demos/capstone/README.md) · [전체 담당 범위·구조](projects/01-capstone.md)
+| 시기 | 대회 | 수상 |
+|---|---|---|
+| 2025.08 | [세종DX 해커톤](projects/02-semo.md) | 대상 · 세종특별자치시장상 |
+| 2024.09 | [미래모빌리티 허브 아이디어 공모전](projects/07-hackathons.md#미래모빌리티-허브-아이디어-공모전) | 장려상 |
+| 2024.08 | [AWS Glocal Living-Lab Hackathon](projects/07-hackathons.md#aws-glocal-living-lab-hackathon) | 최우수상 · 2등 |
 
-공개 코드는 응답 서비스 범위이다. 위 예제는 전체 인증·DB·모델 학습 실행이나 상담 품질 검증을 대신하지 않는다.
-
-## MOT — 가림 이후의 ID 연결
-
-**컴퓨터비전 학부연구 / 키프레임 선택·ID 연결·정답 검수와 평가**
-
-객체가 겹친 동안은 그룹으로 다루고, 분리된 뒤에는 여러 관측의 경로를 비교하는 ID 연결을 연구했다.
-
-![기존 MOT 공개 코드가 합성 입력 12프레임에서 출력한 추적 상태](projects/code-demos/mot/association-demo.gif)
-
-기존 ID 연결 코드에 합성 프레임·마스크를 넣어 생성한 실제 출력이다. 원본 연구 영상이나 SAM3 추론 결과가 아니다. **12프레임 처리, 그룹 추적 2프레임, 복구 구간 갱신 5프레임**의 상태를 코드·이미지·JSON으로 확인할 수 있다.
-
-[ID 연결 코드](projects/code-demos/mot/src/associate_ids_stable.py) · [실행 방법·상태별 이미지·JSON](projects/code-demos/mot/README.md) · [실제 연구 평가와 해석](projects/03-mot.md) · [원본 저장소](https://github.com/kangyunseong/MOT-project)
-
-## 전체 경험과 PDF 위치
-
-| PDF | 프로젝트·업무 | 활동 구분 | 상세 자료 |
-|---|---|---|---|
-| 1 | 소개·경력·수상·핵심 기술 | 지원자 소개 | 이 페이지 |
-| 2 | 미래모빌리티·AWS·SK하이닉스 | 공모전·해커톤 | [문제 정의·기획·개발 참여](projects/07-hackathons.md) |
-| 3~4 | MoveHouse | 팀 프로젝트·청년취업사관학교 해커톤 | [기획·구조·공개 코드·검증](projects/movehouse/) |
-| 5 | 세모(세종에서 모하지) | 세종DX 해커톤 | [데이터 수집·정합성](projects/02-semo.md) |
-| 6 | PetPass | 블록체인 AI 해커톤 | [디지털 증명 기획·설계](projects/08-petpass.md) |
-| 7 | 상담 축어록 기반 sLLM 챗봇 | 기업연계형 캡스톤디자인 프로젝트 | [모델·백엔드 통합](projects/01-capstone.md) |
-| 8~10 | 영상 처리·이미지 모델·음향 분석 | 영상 AI 개발 실무 | [개선 과정·측정 조건](projects/06-work-experience.md) |
-| 11 | 시험 좌석배치 DB | 데이터베이스 수업 개인 프로젝트 | [스키마·배정·관계 조회](projects/04-seat-database.md) |
-| 12 | MOT 다중 객체 추적 | 컴퓨터비전 학부연구 | [ID 연결·정답 검수·평가](projects/03-mot.md) |
-| 13 | 언더독 레볼루션 | 멋쟁이사자처럼 연합 동아리의 교내 활동 | [학습·팀 개발·멘토링](projects/09-underdog.md) |
-
-
-좌석배치 DB와 PetPass는 현재 공개 저장소에서 원본 코드를 확인할 수 없어 [DB 설계 설명](projects/04-seat-database.md)과 [PetPass 기획·설계](projects/08-petpass.md)로 안내한다. 실무 경험은 공개 가능한 업무·성과 설명으로 구성했다.
-
-## 공개 자료 범위
-
-실제 키·DB·상담 원문·회사 내부 자료·SK하이닉스 현장 과제 데이터는 포함하지 않는다. 프로젝트 담당 범위와 공개 코드의 출처를 함께 기록하고, 재현 예제의 합성 입력과 실제 프로젝트 산출물을 각각 표시했다.
+실무 사례에는 측정 결과와 재구성한 그림을 사용했다. 공개 예제의 가상 입력과 프로젝트 당시의 실험 결과는 각 문서에서 구분했다. [예제 코드 출처](projects/code-demos/source-manifest.json)
