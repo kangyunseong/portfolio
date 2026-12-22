@@ -10,7 +10,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 원본 개발 | 2026.10~2026.11 · 5인 팀 · 청년취업사관학교 해커톤 |
+| 해커톤 참가일 | 2026.11.09 · 청년취업사관학교 해커톤 · 5인 팀 |
 | 담당 | 강윤성 · 팀장, 서비스 기획, 백엔드 전체 구현, 서비스 통합 및 검증 |
 | 주요 기술 | Python, FastAPI, SQLAlchemy, PostgreSQL, Alembic, Shapely, OpenCV, pytest |
 | 원본 화면 | React·TypeScript. 핵심 API 연결 코드는 [reference](reference/README.md)에 보관한다. |

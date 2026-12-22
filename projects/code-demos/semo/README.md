@@ -1,6 +1,6 @@
 # 세모 — 코스 저장과 장소 원본 보존
 
-**세종DX 해커톤 / 백엔드·데이터 수집 / 5인 팀**
+**세종 DX 해커톤 / 2025.08.02 / 백엔드·데이터 수집 / 5인 팀**
 
 [저장 함수](src/course_storage_excerpt.py) · [ORM 모델](src/models.py) · [재현 스크립트](demo.py) · [실행 결과 JSON](result.json) · [팀 서비스 화면](../../02-semo.md)
 

@@ -4,9 +4,9 @@
 
 | 프로젝트 | 먼저 볼 코드 | 실행 결과 |
 |---|---|---|
-| 상담 챗봇 | [시나리오·모델·fallback 응답 분기](capstone/src/chat_service.py) | [세션 분리·초기화·fallback 5개 확인](capstone/README.md) |
-| 세모 | [코스 저장 함수](semo/src/course_storage_excerpt.py), [팀 ORM 모델](semo/src/models.py) | [중복 관계 처리·장소 원본 유지](semo/README.md) |
-| MOT | [ID 연결 상태 처리](mot/src/associate_ids_stable.py), [마스크·메타데이터 입력](mot/src/associate_ids.py) | [추적 이미지·GIF와 프레임별 출력](mot/README.md) |
+| 상담 챗봇<br>2025.03 – 2025.12 | [시나리오·모델·fallback 응답 분기](capstone/src/chat_service.py) | [세션 분리·초기화·fallback 5개 확인](capstone/README.md) |
+| 세모<br>2025.08.02 | [코스 저장 함수](semo/src/course_storage_excerpt.py), [팀 ORM 모델](semo/src/models.py) | [중복 관계 처리·장소 원본 유지](semo/README.md) |
+| MOT<br>2025.10 – 2026.09 | [ID 연결 상태 처리](mot/src/associate_ids_stable.py), [마스크·메타데이터 입력](mot/src/associate_ids.py) | [추적 이미지·GIF와 프레임별 출력](mot/README.md) |
 
 ## 재현 방법
 

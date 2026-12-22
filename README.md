@@ -14,13 +14,14 @@
 |:--:|---|---|
 | 02–03 | [스마트팜 방역](projects/06-work-experience.md#차량-인식과-탑승자-하차-감지) · 차량 추적 최적화, 번호판 모델 교체와 하차 기록 검증 | [지연 시간 비교](assets/figures/vehicle-latency.png) · [하차 장면 재구성](assets/figures/vehicle-tracks.png) |
 | 04 | [산란계 행동과 음향](projects/06-work-experience.md#산란계-행동과-음향-분석) · 영상과 녹음 대조, 관찰 기준 설계 | [녹음 시차 보정](assets/figures/audio-alignment.png) |
-| 05–06 | [MoveHouse](projects/movehouse/README.md) · 휠체어 이용자 주거 탐색 서비스 기획, 팀장, 백엔드 전체 구현과 통합 | [저장 API](projects/movehouse/backend/app/domains/content/registration_router.py) · [실행 화면](projects/movehouse/docs/images/synthetic-demo-desktop.png) · [테스트](projects/movehouse/docs/validation.md) |
-| 07 | [심리상담 챗봇](projects/01-capstone.md) · 기업연계형 캡스톤디자인 팀장, 모델 개발과 백엔드 전체 구현 | [응답 코드](projects/code-demos/capstone/src/chat_service.py) · [대화 분리 테스트](projects/code-demos/capstone/README.md) |
-| 08 | [세모](projects/02-semo.md) · 세종DX 해커톤, 축제·여행 코스 데이터 수집과 API 개발 | [저장 함수](projects/code-demos/semo/src/course_storage_excerpt.py) · [재수집 결과](projects/code-demos/semo/README.md) |
-| 09 | [다중 객체 추적 연구](projects/03-mot.md) · 주요 프레임 선별, ID 연결과 정답 검수 | [추적 코드](projects/code-demos/mot/src/associate_ids_stable.py) · [실행 영상](projects/code-demos/mot/association-demo.gif) |
-| 10 | [시험 좌석 배정](projects/04-seat-database.md) · 데이터베이스 수업 개인 프로젝트 | [중복 배정 방지와 인접 좌석 조회](projects/04-seat-database.md#배정과-조회) |
-| 11 | [PetPASS](projects/08-petpass.md) · 블록체인 AI 해커톤, 반려동물 등록·건강 증명 서비스 설계 | [증명서 발급과 제출 절차](projects/08-petpass.md#보호자가-제출할-항목을-고르는-과정) |
-| 12 | [서비스 기획](projects/07-hackathons.md) · 은둔 청년의 활동 지원, 호출형 쓰레기 수거 | [제안서와 발표에서 맡은 일](projects/07-hackathons.md) |
+| 05–06 | [MoveHouse](projects/movehouse/README.md) · 청년취업사관학교 해커톤<br>휠체어 이용자 주거 탐색 서비스 기획, 팀장, 백엔드 전체 구현과 통합<br>2026.11.09 | [저장 API](projects/movehouse/backend/app/domains/content/registration_router.py) · [실행 화면](projects/movehouse/docs/images/synthetic-demo-desktop.png) · [테스트](projects/movehouse/docs/validation.md) |
+| 07 | [상담 축어록 기반 sLLM 챗봇](projects/01-capstone.md) · 기업연계형 캡스톤디자인 팀장, 모델 개발과 백엔드 전체 구현<br>2025.03 – 2025.12 | [응답 코드](projects/code-demos/capstone/src/chat_service.py) · [대화 분리 테스트](projects/code-demos/capstone/README.md) |
+| 08 | [세모](projects/02-semo.md) · 세종 DX 해커톤, 축제·여행 코스 데이터 수집과 API 개발<br>2025.08.02 | [저장 함수](projects/code-demos/semo/src/course_storage_excerpt.py) · [재수집 결과](projects/code-demos/semo/README.md) |
+| 09 | [다중 객체 추적(MOT) 연구](projects/03-mot.md) · 주요 프레임 선별, ID 연결과 정답 검수<br>2025.10 – 2026.09 | [추적 코드](projects/code-demos/mot/src/associate_ids_stable.py) · [실행 영상](projects/code-demos/mot/association-demo.gif) |
+| 10 | [부정행위 방지 좌석 배치 서비스](projects/04-seat-database.md) · 데이터베이스 수업 개인 프로젝트<br>2025.09.01 – 2025.11.26 | [중복 배정 방지와 인접 좌석 조회](projects/04-seat-database.md#배정과-조회) |
+| 11 | [PetPass](projects/08-petpass.md) · 블록체인 AI 해커톤, 반려동물 디지털 증명 서비스 제안<br>2026.05.01 – 2026.05.31 | [증명서 발급과 제출 절차](projects/08-petpass.md#보호자가-제출할-항목을-고르는-과정) |
+| 12 | [서비스 기획](projects/07-hackathons.md) · 은둔 청년의 활동 지원과 호출형 쓰레기 수거 | [클라우드 해커톤](projects/07-hackathons.md#dsc-공유대학-aws-기업체-연계-클라우드-해커톤-프로그램) · [미래모빌리티 공모전](projects/07-hackathons.md#미래모빌리티-허브-아이디어-공모전) |
+| 13 | [멀티에이전트 서비스](projects/10-multiagent.md) · 에이전트별 작업 분담과 결과 확인<br>2026.11 – 진행 중 | [개발 중인 기능과 기록 방식](projects/10-multiagent.md#작업별로-남기는-기록) |
 | 13 | [SK하이닉스 AI 해커톤](projects/07-hackathons.md#sk하이닉스-ai-해커톤) · [언더독 레볼루션](projects/09-underdog.md) | AI 에이전트 개발 · 웹 서비스 팀 활동 |
 
 ## 농장 CCTV의 차량 검출·추적 시간 단축
@@ -73,8 +74,8 @@
 
 | 시기 | 대회 | 수상 |
 |---|---|---|
-| 2025.08 | [세종DX 해커톤](projects/02-semo.md) | 대상 · 세종특별자치시장상 |
-| 2024.09 | [미래모빌리티 허브 아이디어 공모전](projects/07-hackathons.md#미래모빌리티-허브-아이디어-공모전) | 장려상 |
-| 2024.08 | [AWS Glocal Living-Lab Hackathon](projects/07-hackathons.md#aws-glocal-living-lab-hackathon) | 최우수상 · 2등 |
+| 2025.08.02 | [세종 DX 해커톤](projects/02-semo.md) | 대상 · 세종특별자치시장상 |
+| 2024.09.24 | [미래모빌리티 허브 아이디어 공모전](projects/07-hackathons.md#미래모빌리티-허브-아이디어-공모전) | 장려상 |
+| 2024.08.14 – 2024.08.17 | [DSC 공유대학 AWS 기업체 연계 클라우드 해커톤 프로그램](projects/07-hackathons.md#dsc-공유대학-aws-기업체-연계-클라우드-해커톤-프로그램) | 최우수상(2등) |
 
 실무 사례에는 측정 결과와 재구성한 그림을 사용했다. 공개 예제의 가상 입력과 프로젝트 당시의 실험 결과는 각 문서에서 구분했다. [예제 코드 출처](projects/code-demos/source-manifest.json)

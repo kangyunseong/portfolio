@@ -1,5 +1,7 @@
 # MOT — 가림 전후 ID 연결 코드와 시각화
 
+**다중 객체 추적 연구 / 2025.10 – 2026.09**
+
 [ID 연결 코드](src/associate_ids_stable.py) · [입력 처리 코드](src/associate_ids.py) · [재현 스크립트](demo.py) · [프레임별 결과 JSON](result.json) · [연구·평가 설명](../../03-mot.md)
 
 ## 실행 결과부터 보기
