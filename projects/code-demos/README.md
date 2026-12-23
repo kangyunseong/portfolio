@@ -1,5 +1,18 @@
 # 공개 코드와 재현 결과
 
+[전체 프로젝트](../../README.md) · [MoveHouse 백엔드와 실행 화면](../movehouse/README.md)
+
+## 가상 데이터로 확인하는 두 가지 예제
+
+저장소 루트에서 Python 표준 라이브러리만으로 실행할 수 있다. 두 예제 모두 원본 서비스의 검증 질문을 재현하며 실제 이용자 정보는 포함하지 않는다.
+
+| 확인할 내용 | 실행 명령 | 결과 |
+|---|---|---|
+| [MoveHouse 거리와 회전각](../movehouse/analysis/README.md) | `python projects/movehouse/analysis/verify.py` | 배치 56개 중 비교 가능한 위치 25곳 |
+| [시험 좌석 조회](../04-seat-database.md) | `python projects/code-demos/seats/verify.py` | 확인할 좌석 두 쌍, 중복 배정 두 유형 거부 |
+
+## 공개 소스에서 추린 동작 예제
+
 기존 GitHub에 공개된 코드 중 핵심 처리 경로를 모았다. `src/`는 원본 코드 또는 명시한 함수 발췌이고, `demo.py`와 합성 입력·결과는 **2026.12.09 포트폴리오 정리 과정에서 추가한 검증 자료**이다. 당시 개발 성과나 실제 운영 결과와 구분한다.
 
 | 프로젝트 | 먼저 볼 코드 | 실행 결과 |

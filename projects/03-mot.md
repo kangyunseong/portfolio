@@ -1,4 +1,4 @@
-[전체 프로젝트](../README.md) · [포트폴리오 9쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=9)
+[전체 프로젝트](../README.md) · [포트폴리오 15쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=15)
 
 # 다중 객체 추적(MOT) 연구 · 두 펜의 번호가 뒤바뀌는 문제
 

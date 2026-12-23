@@ -1,9 +1,11 @@
-[전체 프로젝트](../README.md) · [포트폴리오 7쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=7)
+[전체 프로젝트](../README.md) · [포트폴리오 13쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=13)
 
 # 상담 축어록 기반 sLLM 챗봇
 
 **기업연계형 캡스톤디자인 · 2025.03 – 2025.12 · 3인 팀 팀장**<br>
 모델 개발과 백엔드 전체 구현을 맡았다. Python, Qwen2.5, LoRA, FastAPI, SQLAlchemy를 사용했다.
+
+처음부터 고민을 한 문장에 담기 어려운 사람도 조금씩 이야기를 이어 갈 수 있도록, 앞서 한 말을 기억하고 상담별로 진행 내용을 나눠 저장하는 챗봇을 만들었다. 아래 시연에는 가상 대화만 사용했다.
 
 ## 상담 기록을 학습 자료로 바꾼 과정
 

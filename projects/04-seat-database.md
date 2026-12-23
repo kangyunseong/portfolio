@@ -1,4 +1,4 @@
-[전체 프로젝트](../README.md) · [포트폴리오 10쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=10)
+[전체 프로젝트](../README.md) · [포트폴리오 14쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=14)
 
 # 부정행위 방지 좌석 배치 서비스
 
@@ -18,3 +18,13 @@
 학생 번호만으로 중복을 막으면 이전 시험에 응시한 학생은 다음 시험에서 자리를 받을 수 없다. 그래서 시험별로 중복을 검사하고, 배정 프로시저에서는 응시자와 빈 좌석에 순번을 매겨 차례로 연결했다.
 
 친구 관계와 전공은 배정표와 별도로 저장해 관계가 바뀌어도 좌석을 다시 배정하지 않도록 했다. 가상 수강 자료로 배정을 실행하고 조회 뷰에서 옆자리에 친구나 같은 전공 학생이 있는 경우를 확인했다.
+
+## 가상 좌석표로 확인한 결과
+
+![가상 수강생 여섯 명을 배정한 좌석표와 확인 목록](../assets/figures/seat-checks.png)
+
+앞줄의 1번과 2번은 친구이고 뒷줄의 5번과 6번은 전공이 같다. 친구인 3번과 4번은 번호가 연속이지만 줄이 달라 확인 목록에서 빠진다. 같은 학생이나 좌석을 한 시험에 두 번 넣는 요청은 거부했고, 다른 시험에는 같은 자리를 다시 배정할 수 있었다.
+
+[조회 SQL](code-demos/seats/check_seats.sql) · [결과 검증](code-demos/seats/verify.py)
+
+수업 프로젝트는 MySQL로 구현했다. 공개 예제는 설명한 규칙을 SQLite와 가상 데이터로 재구성했으며 저장소 루트에서 `python projects/code-demos/seats/verify.py`로 확인할 수 있다.

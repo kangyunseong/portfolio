@@ -1,4 +1,4 @@
-[전체 프로젝트](../README.md) · [포트폴리오 13쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=13)
+[전체 프로젝트](../README.md) · [포트폴리오 17쪽](../downloads/KangYunseong_Backend_Portfolio.pdf#page=17)
 
 # 멋쟁이사자처럼 연합 동아리 · 언더독 레볼루션
 
