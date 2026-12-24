@@ -4,7 +4,7 @@
 
 사용자가 결정을 내릴 때 어떤 정보가 필요한지부터 생각한다. 휠체어 이용자를 위한 주거 탐색 서비스를 만들면서는 짧은 길과 방향을 적게 바꾸는 길이 같은지 직접 비교했다. 농장 출입 시스템에서는 번호판의 글자를 찾는 점수가 올라도 차량 번호 전체를 맞힌 건수는 얼마나 달라지는지 확인했다.
 
-**경력**　㈜인포벨리코리아 세종연구소 연구원 · 2026.09 ~ 재직 중<br>
+**경력**　기업 연구소 연구원 · 2026.09 ~ 재직 중<br>
 **학력·자격**　고려대학교 세종캠퍼스 컴퓨터소프트웨어학과 졸업 · SQL 개발자(SQLD)<br>
 **기술**　Python · SQL · FastAPI · PostgreSQL · MySQL · PyTorch · OpenCV · Docker
 
@@ -21,7 +21,7 @@
 | 14 | [시험 좌석 자동 배정](projects/04-seat-database.md) · 데이터베이스 수업 개인 과제, MySQL 설계와 감독자용 조회 기능 개발 | [좌석표](assets/figures/seat-checks.png) · [조회 예제](projects/code-demos/seats/check_seats.sql) |
 | 15 | [다중 객체 추적 연구](projects/03-mot.md) · 가림 전후 식별 번호 연결, 정답 검수와 오류 분석 | [추적 코드](projects/code-demos/mot/src/associate_ids_stable.py) · [실행 영상](projects/code-demos/mot/association-demo.gif) |
 | 16 | [멀티에이전트 서비스](projects/10-multiagent.md) · 개발 중<br>[PetPass](projects/08-petpass.md) · 반려동물 디지털 증명 서비스 제안 | [작업 확인 방식](projects/10-multiagent.md#작업별로-남기는-기록) · [증명서 제출 절차](projects/08-petpass.md#보호자가-제출할-항목을-고르는-과정) |
-| 17 | [서비스 기획과 해커톤](projects/07-hackathons.md) · 호출형 쓰레기 수거, 은둔 청년 활동 지원 | [SK하이닉스 AI 해커톤](projects/07-hackathons.md#sk하이닉스-ai-해커톤) · [언더독 레볼루션](projects/09-underdog.md) |
+| 17 | [서비스 기획과 해커톤](projects/07-hackathons.md) · 호출형 쓰레기 수거, 은둔 청년 활동 지원 | [반도체 AI 해커톤](projects/07-hackathons.md#반도체-ai-해커톤) · [언더독 레볼루션](projects/09-underdog.md) |
 
 ## 프로젝트에서 확인한 세 가지 질문
 
@@ -55,6 +55,6 @@ MoveHouse의 경로 계산 기능으로 가상 원룸에서 같은 위치의 책
 |---|---|---|
 | 2025.08.02 | [세종 DX 해커톤](projects/02-semo.md) | 대상 · 세종특별자치시장상 |
 | 2024.09.24 | [미래모빌리티 허브 아이디어 공모전](projects/07-hackathons.md#미래모빌리티-허브-아이디어-공모전) | 장려상 |
-| 2024.08.14 – 08.17 | [DSC 공유대학 AWS 기업체 연계 클라우드 해커톤 프로그램](projects/07-hackathons.md#dsc-공유대학-aws-기업체-연계-클라우드-해커톤-프로그램) | 최우수상(2등) |
+| 2024.08.14 – 08.17 | [DSC 공유대학 클라우드 해커톤](projects/07-hackathons.md#dsc-공유대학-클라우드-해커톤) | 최우수상(2등) |
 
 실무 사례는 요약 결과와 재구성한 그림으로 설명했다. 회사 원본 영상·녹음·소스 코드는 포함하지 않았다. 팀 프로젝트는 담당 범위와 [공개 예제의 출처](projects/code-demos/source-manifest.json)를 구분해 표기했다.
