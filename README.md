@@ -12,7 +12,7 @@
 
 휠체어로 드나들고 생활할 수 있는 집인지, 보러 가기 전에 알려 주는 서비스다. 5인 팀의 팀장으로 서비스 기획과 백엔드 전체 개발, 화면 연동을 맡았다.
 
-[![휠체어가 현관에서 침대까지 가는 길을 계산하고, 책상이 문 앞을 막으면 갈 수 없다고 알려 주는 화면](projects/movehouse/docs/demo/movehouse-demo.gif)](projects/movehouse/README.md)
+[![휠체어가 현관에서 침대까지 가는 길을 계산하고, 침대를 주방 쪽으로 옮기면 갈 수 없다고 알려 주는 화면](projects/movehouse/docs/demo/movehouse-demo.gif)](projects/movehouse/README.md)
 
 [**시연 영상과 설명 보기**](projects/movehouse/README.md)
 
