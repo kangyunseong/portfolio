@@ -24,7 +24,7 @@
 - `kangyunseong` 명의 `d6789e5`: 적용 조건과 편집 중 조건 구분.
 - `2kixiv` 명의 `dc1cf61`, `0cbe3db` 등: 인증·기본 매물 API와 저장 계층 관련 제출 이력.
 
-[원본 PR24 핵심 변경 diff](contributions/PR24-selected.patch)는 통합 API·분석 모델·테스트의 변경을 보여준다. 파일별 Git blob과 SHA-256은 [source-manifest.json](source-manifest.json)에 보존했다. 원본 PR에 접근하지 않아도 공개 사본의 코드와 실행 방법을 확인할 수 있다.
+원본에서 바꾼 내용은 [출처와 공개 범위](../NOTICE.md)에 정리했다.
 
 ## 공개 준비 과정에서 추가한 자료
 

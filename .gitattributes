@@ -1,3 +1,6 @@
 *.pdf binary
 projects/code-demos/**/*.py text eol=lf
 projects/code-demos/**/*.json text eol=lf
+*.mp4 binary
+*.gif binary
+*.png binary

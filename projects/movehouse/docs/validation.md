@@ -34,14 +34,13 @@
 - 오래된 수정 요청 HTTP 409, 기존 매물 제목 유지.
 - JavaScript 오류 0개, 모바일 가로 넘침 없음.
 - 브라우저의 외부 도메인 요청은 차단한다.
-- 캡처를 직접 확인한다: [데스크톱](images/synthetic-demo-desktop.png), [모바일](images/synthetic-demo-mobile.png).
+- [확인한 화면](images/synthetic-demo-desktop.png)
 
 ## 코드와 배포 자료
 
 - 마이그레이션 0001~0005 및 합성 데이터 초기화를 실행한다.
-- Ruff format 검사 통과. 원본 파일 중 66개는 AST 비교상 포맷만 변경하고, 기능적 조정 3개는 `adaptations.md`에 설명한다.
-- 비밀값·예상 밖 실행 데이터·사용자 절대 경로 제한 검사 결과는 `publication-scan.json`에 기록한다. 검사 스크립트는 `python scripts/check_publication.py`이다.
-- 원본 파일의 출처/해시는 `source-manifest.json`, 결과 요약은 `verification-results.json`에 기록한다.
+- Ruff format 검사 통과. 원본에서 바꾼 내용은 [출처와 공개 범위](../NOTICE.md)에 있다.
+- 비밀값, 실행 데이터, 사용자 컴퓨터 경로가 들어 있지 않은지 검사했다.
 
 ## 미검증 범위
 

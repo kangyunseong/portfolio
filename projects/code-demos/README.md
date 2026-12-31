@@ -1,6 +1,6 @@
 # 공개 코드와 재현 결과
 
-[전체 프로젝트](../../README.md) · [MoveHouse 백엔드와 실행 화면](../movehouse/README.md)
+[전체 프로젝트](../../README.md) · [MoveHouse 시연 영상과 백엔드](../movehouse/README.md)
 
 ## 가상 데이터로 확인하는 두 가지 예제
 
@@ -37,7 +37,17 @@ python projects/code-demos/mot/demo.py
 
 각 예제 폴더의 `result.json`을 다시 생성한다. MOT는 결과 PNG와 GIF도 생성한다. 실행 중 실제 웹 수집·AI API 호출·모델 다운로드는 하지 않으며, 임시 DB와 합성 입력을 사용한다.
 
-검증 환경: Windows, Python 3.12.14. 설치 버전은 [requirements.txt](requirements.txt)에 고정했다. 원본 저장소·커밋·파일별 변경 여부와 해시는 [source-manifest.json](source-manifest.json)에 기록했다.
+검증 환경: Windows, Python 3.12.14. 설치 버전은 [requirements.txt](requirements.txt)에 고정했다.
+
+## 출처
+
+| 예제 파일 | 원본 | 바꾼 것 |
+|---|---|---|
+| `capstone/src/chat_service.py` | [capdesign](https://github.com/kangyunseong/capdesign/blob/eb13c0e653237312c19b2666ca014b267d38919b/backend/app/services/chat_service.py) | 없음 |
+| `mot/src/associate_ids.py` | [MOT-project](https://github.com/kangyunseong/MOT-project/blob/06833c4a4a65d295521724e146c0f209f3a07c87/utils/associate_ids.py) | 없음 |
+| `mot/src/associate_ids_stable.py` | [MOT-project](https://github.com/kangyunseong/MOT-project/blob/06833c4a4a65d295521724e146c0f209f3a07c87/utils/associate_ids_stable.py) | 없음 |
+| `semo/src/models.py` | [팀 저장소 kuku](https://github.com/finislesennuis/kuku/blob/e3d8e7a1eeab4784a9897afd0be729b83e703201/backend/models.py) | 없음 |
+| `semo/src/course_storage_excerpt.py` | [팀 저장소 kuku](https://github.com/finislesennuis/kuku/blob/e3d8e7a1eeab4784a9897afd0be729b83e703201/backend/course_crawler.py#L73-L157) | 함수 본문만 발췌 |
 
 세모의 ORM은 팀 공동 코드이며, 코스 저장 함수의 본인 변경은 [원본 커밋](https://github.com/finislesennuis/kuku/commit/392ac702996cb97938dc37618c268f0c47f755c0)에서 확인할 수 있다. 새 검증 스크립트는 채용 자료의 재현성을 위해 추가한 보조 코드다.
 
